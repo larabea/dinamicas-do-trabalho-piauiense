@@ -1,5 +1,10 @@
 # Dinâmicas do Trabalho Piauiense
 
+Monitor mensal das admissões, dos desligamentos e do saldo do emprego formal por território, setor e ocupação no Piauí, a partir dos microdados oficiais do Novo Caged (PDET/MTE) e da geografia oficial do IBGE.
+
+**[Acesse o painel interativo](https://larabea.github.io/dinamicas-do-trabalho-piauiense/)** · [Veja os dados de outubro de 2026](https://larabea.github.io/dinamicas-do-trabalho-piauiense/?p=202610)
+
+Projeto independente de Lara Beatriz de Carvalho Silva. Não é publicação oficial do MTE, do IBGE ou do Governo do Estado do Piauí.
 Monitor mensal das admissões, dos desligamentos e do saldo do emprego formal por território,
 setor e ocupação no Piauí, a partir dos microdados oficiais do **Novo Caged (PDET/MTE)** e da
 geografia oficial do **IBGE**.
