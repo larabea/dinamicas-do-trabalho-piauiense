@@ -58,7 +58,7 @@ informados pelo FTP. Mudou a assinatura, o arquivo é baixado e reprocessado.
 |---|---|
 | Documentação | https://servicodados.ibge.gov.br/api/docs/malhas?versao=3 |
 | Endpoint | `GET https://servicodados.ibge.gov.br/api/v3/malhas/estados/22` |
-| Parâmetros | `periodo=2024`, `intrarregiao=municipio`, `qualidade=intermediaria`, `formato=application/vnd.geo+json` |
+| Parâmetros | `periodo=2024` (alternativos 2023 e 2022 se a API recusar), `intrarregiao=municipio`, `qualidade=intermediaria`, `formato=application/vnd.geo+json` (enviado codificado: `application%2Fvnd.geo%2Bjson`) |
 | Campo de código | `codarea` **(confirmar na 1ª execução; o pipeline também aceita `id`/`CD_MUN`)** |
 | Pós-processamento | `mapshaper -simplify 12% keep-shapes` (preserva a topologia entre vizinhos) e precisão de 5 casas decimais |
 | Versionamento | `data/geo/municipios_pi.geojson` + `municipios_pi.meta.json` (URL, período da malha, hash do bruto e do publicado, data de coleta) |

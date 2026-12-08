@@ -48,6 +48,10 @@ def env_teste(espelho, tmp_path_factory) -> dict:
 def copiar_repo(destino: Path) -> Path:
     repo = destino / "repo"
     shutil.copytree(RAIZ, repo, ignore=IGNORAR)
+    # Os testes partem SEMPRE de um repositório sem dados: nunca reutilizam os
+    # dados reais versionados em data/ e public/data/.
+    shutil.rmtree(repo / "data", ignore_errors=True)
+    shutil.rmtree(repo / "public" / "data", ignore_errors=True)
     (repo / "node_modules").symlink_to(RAIZ / "node_modules", target_is_directory=True)
     return repo
 

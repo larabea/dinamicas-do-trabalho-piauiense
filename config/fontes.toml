@@ -36,6 +36,8 @@ url_municipios_uf = "https://servicodados.ibge.gov.br/api/v1/localidades/estados
 metodo = "API REST pública (GeoJSON), sem autenticação, sem paginação"
 url_malha_uf = "https://servicodados.ibge.gov.br/api/v3/malhas/estados/{uf}"
 periodo = "2024"
+# Usados em ordem se a API recusar o período principal.
+periodos_alternativos = ["2023", "2022"]
 intrarregiao = "municipio"
 qualidade = "intermediaria"
 formato = "application/vnd.geo+json"

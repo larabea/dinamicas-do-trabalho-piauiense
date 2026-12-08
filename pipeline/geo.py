@@ -13,6 +13,7 @@ import json
 import os
 import shutil
 import subprocess
+import urllib.parse
 from pathlib import Path
 from typing import Any
 
@@ -85,10 +86,23 @@ def obter_malha(cfg: dict[str, Any], cam: Caminhos, municipios: list[dict[str, s
         shutil.copyfile(local / "malha.geojson", bruto)
         url = f"local:{local / 'malha.geojson'}"
     else:
-        url = (mcfg["url_malha_uf"].format(uf=uf)
-               + f"?periodo={mcfg['periodo']}&intrarregiao={mcfg['intrarregiao']}"
-               + f"&qualidade={mcfg['qualidade']}&formato={mcfg['formato']}")
-        baixar_http(url, bruto, cfg)
+        # Parâmetros codificados (o "+" de vnd.geo+json precisa virar %2B).
+        # Tenta o período configurado e, se a API recusar, os períodos alternativos.
+        url = ""
+        erros = []
+        for periodo in [mcfg["periodo"], *mcfg.get("periodos_alternativos", [])]:
+            consulta = urllib.parse.urlencode({"periodo": periodo, "intrarregiao": mcfg["intrarregiao"],
+                                               "qualidade": mcfg["qualidade"], "formato": mcfg["formato"]})
+            url = f"{mcfg['url_malha_uf'].format(uf=uf)}?{consulta}"
+            try:
+                baixar_http(url, bruto, cfg)
+                mcfg = {**mcfg, "periodo": periodo}
+                break
+            except FalhaPipeline as exc:
+                erros.append(f"{periodo}: {exc}")
+                LOG.warning("Malha IBGE indisponível para o período %s", periodo)
+        else:
+            raise FalhaPipeline("Malha IBGE: " + " | ".join(erros))
 
     simplificado = cam.cache / "ibge" / "malha_simplificada.geojson"
     mapshaper = RAIZ / "node_modules" / ".bin" / ("mapshaper.cmd" if os.name == "nt" else "mapshaper")
