@@ -1,18 +1,930 @@
 {
   "ambiente": "producao",
   "autoria": "Projeto independente de Lara Beatriz de Carvalho Silva",
-  "gerado_em": "2026-12-08T20:46:51+00:00",
+  "gerado_em": "2026-12-08T23:22:50+00:00",
   "modulos": {
     "caged": {
-      "motivo": "Os microdados do Novo Caged ainda não foram coletados. O FTP do PDET não é acessível a partir do ambiente em que o projeto foi construído; a coleta ocorre no GitHub Actions (workflow “Atualizar dados”).",
-      "status": "indisponivel"
+      "ajustes_declarados_ate": "202610",
+      "arquivos": [
+        {
+          "arquivo": "CAGEDEXC202411.7z",
+          "assinatura": "88855:20260616171033",
+          "coletado_em": "2026-12-08T23:21:37+00:00",
+          "competencia_divulgacao": "202411",
+          "linhas_agregadas": 52,
+          "origem": "/pdet/microdados/NOVO CAGED/2024/202411/CAGEDEXC202411.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 81,
+          "sha256": "d66818368fc3595771d829ad7122111e9df34f63dbdd29f2eae9fa741f47ad0c",
+          "tipo": "EXC"
+        },
+        {
+          "arquivo": "CAGEDEXC202412.7z",
+          "assinatura": "71107:20260616171136",
+          "coletado_em": "2026-12-08T23:20:29+00:00",
+          "competencia_divulgacao": "202412",
+          "linhas_agregadas": 43,
+          "origem": "/pdet/microdados/NOVO CAGED/2024/202412/CAGEDEXC202412.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 57,
+          "sha256": "0366a08bdd2b99753ab19c8c07b914ac95702f5b7777bf0bde7d0effc2b35ba5",
+          "tipo": "EXC"
+        },
+        {
+          "arquivo": "CAGEDEXC202501.7z",
+          "assinatura": "104511:20260616171403",
+          "coletado_em": "2026-12-08T23:19:08+00:00",
+          "competencia_divulgacao": "202501",
+          "linhas_agregadas": 57,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202501/CAGEDEXC202501.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 141,
+          "sha256": "95f553bc89553d1c93fae5611a7e7ff739352b2f3a8b78bd571adebe7e0d0ab7",
+          "tipo": "EXC"
+        },
+        {
+          "arquivo": "CAGEDEXC202502.7z",
+          "assinatura": "101816:20260616171520",
+          "coletado_em": "2026-12-08T23:17:42+00:00",
+          "competencia_divulgacao": "202502",
+          "linhas_agregadas": 74,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202502/CAGEDEXC202502.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 97,
+          "sha256": "0a6efa34854dd00d0a7448403101c2ef0f80257ec843ba4ec5439ddfa9d07f85",
+          "tipo": "EXC"
+        },
+        {
+          "arquivo": "CAGEDEXC202503.7z",
+          "assinatura": "142490:20260616171758",
+          "coletado_em": "2026-12-08T23:16:21+00:00",
+          "competencia_divulgacao": "202503",
+          "linhas_agregadas": 60,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202503/CAGEDEXC202503.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 76,
+          "sha256": "4bb28b623c1e54e3b5c91104b936e3a25cab031415b39d74ffa5c04f82db2399",
+          "tipo": "EXC"
+        },
+        {
+          "arquivo": "CAGEDEXC202504.7z",
+          "assinatura": "80318:20260616171903",
+          "coletado_em": "2026-12-08T23:15:04+00:00",
+          "competencia_divulgacao": "202504",
+          "linhas_agregadas": 42,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202504/CAGEDEXC202504.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 48,
+          "sha256": "90b3d4c84c64fb8a0900b8090f00aa3098241f3b5eadc184403c382f2f2f7fdc",
+          "tipo": "EXC"
+        },
+        {
+          "arquivo": "CAGEDEXC202505.7z",
+          "assinatura": "168980:20260616171958",
+          "coletado_em": "2026-12-08T23:13:46+00:00",
+          "competencia_divulgacao": "202505",
+          "linhas_agregadas": 81,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202505/CAGEDEXC202505.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 87,
+          "sha256": "7614cb86b82c9323944276906050fa795904e85a81ab53eaefc84cb8016f8dca",
+          "tipo": "EXC"
+        },
+        {
+          "arquivo": "CAGEDEXC202506.7z",
+          "assinatura": "105966:20260616172230",
+          "coletado_em": "2026-12-08T23:12:30+00:00",
+          "competencia_divulgacao": "202506",
+          "linhas_agregadas": 59,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202506/CAGEDEXC202506.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 65,
+          "sha256": "0752444e96f09af248d37f0b2aacc8dfce1bc6840d0281c00b4b7b1fa2209951",
+          "tipo": "EXC"
+        },
+        {
+          "arquivo": "CAGEDEXC202507.7z",
+          "assinatura": "126064:20260616172449",
+          "coletado_em": "2026-12-08T23:11:11+00:00",
+          "competencia_divulgacao": "202507",
+          "linhas_agregadas": 63,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202507/CAGEDEXC202507.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 132,
+          "sha256": "c10e8b84a7b603027aaef1d102560ace2a23088cad323c39361094abe81f134b",
+          "tipo": "EXC"
+        },
+        {
+          "arquivo": "CAGEDEXC202508.7z",
+          "assinatura": "111149:20260616172551",
+          "coletado_em": "2026-12-08T23:09:52+00:00",
+          "competencia_divulgacao": "202508",
+          "linhas_agregadas": 68,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202508/CAGEDEXC202508.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 121,
+          "sha256": "b35dffada3af84ef112d4db332ed5232432cf8b9decf86653d104c1b8593c264",
+          "tipo": "EXC"
+        },
+        {
+          "arquivo": "CAGEDEXC202509.7z",
+          "assinatura": "119675:20260616172732",
+          "coletado_em": "2026-12-08T23:08:34+00:00",
+          "competencia_divulgacao": "202509",
+          "linhas_agregadas": 63,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202509/CAGEDEXC202509.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 64,
+          "sha256": "4a36295a9627c5dca06527b8c7584ebfa91da6f77b933dbe9aa686ebc27d8334",
+          "tipo": "EXC"
+        },
+        {
+          "arquivo": "CAGEDEXC202510.7z",
+          "assinatura": "125209:20251127172733",
+          "coletado_em": "2026-12-08T23:07:16+00:00",
+          "competencia_divulgacao": "202510",
+          "linhas_agregadas": 61,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202510/CAGEDEXC202510.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 69,
+          "sha256": "ab83ad490f88fd6d7ddad390ac2ef9018f0cca234e9a68142b535aa40003e59b",
+          "tipo": "EXC"
+        },
+        {
+          "arquivo": "CAGEDEXC202511.7z",
+          "assinatura": "103360:20260616174851",
+          "coletado_em": "2026-12-08T23:06:04+00:00",
+          "competencia_divulgacao": "202511",
+          "linhas_agregadas": 42,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202511/CAGEDEXC202511.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 46,
+          "sha256": "0451679052762f640272b21d414eb2e23f2e9a2ccfa15a570faae79b41d5ba69",
+          "tipo": "EXC"
+        },
+        {
+          "arquivo": "CAGEDEXC202512.7z",
+          "assinatura": "92412:20260616175020",
+          "coletado_em": "2026-12-08T23:04:58+00:00",
+          "competencia_divulgacao": "202512",
+          "linhas_agregadas": 43,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202512/CAGEDEXC202512.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 43,
+          "sha256": "60c85ce015caf055099c1e5437c5a2027dc4b1c17ffaea1ea74b2712bf130e7e",
+          "tipo": "EXC"
+        },
+        {
+          "arquivo": "CAGEDEXC202601.7z",
+          "assinatura": "124303:20260616175140",
+          "coletado_em": "2026-12-08T23:03:41+00:00",
+          "competencia_divulgacao": "202601",
+          "linhas_agregadas": 37,
+          "origem": "/pdet/microdados/NOVO CAGED/2026/202601/CAGEDEXC202601.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 49,
+          "sha256": "0429f9618fa6f0c4910603b85fd4cb8848ca5a20309c60ec947678383801f4b8",
+          "tipo": "EXC"
+        },
+        {
+          "arquivo": "CAGEDEXC202602.7z",
+          "assinatura": "137469:20260616175234",
+          "coletado_em": "2026-12-08T23:02:18+00:00",
+          "competencia_divulgacao": "202602",
+          "linhas_agregadas": 54,
+          "origem": "/pdet/microdados/NOVO CAGED/2026/202602/CAGEDEXC202602.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 64,
+          "sha256": "3ef2bacf1d24fb4db6ef66d2ae5e9af00b97e8bf23d940c8fafe272ff176b961",
+          "tipo": "EXC"
+        },
+        {
+          "arquivo": "CAGEDEXC202603.7z",
+          "assinatura": "156026:20260616175337",
+          "coletado_em": "2026-12-08T23:00:49+00:00",
+          "competencia_divulgacao": "202603",
+          "linhas_agregadas": 70,
+          "origem": "/pdet/microdados/NOVO CAGED/2026/202603/CAGEDEXC202603.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 74,
+          "sha256": "e7ce62d3379d5c32f68c06b4ed968468e3f17bc665eecc809a9c04df3488a2b1",
+          "tipo": "EXC"
+        },
+        {
+          "arquivo": "CAGEDEXC202604.7z",
+          "assinatura": "140967:20260616175432",
+          "coletado_em": "2026-12-08T22:59:16+00:00",
+          "competencia_divulgacao": "202604",
+          "linhas_agregadas": 68,
+          "origem": "/pdet/microdados/NOVO CAGED/2026/202604/CAGEDEXC202604.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 76,
+          "sha256": "5ccf80f98cda4f8a6f4e607546d94d406434fceb6e67b5fca681a13c0e7c2334",
+          "tipo": "EXC"
+        },
+        {
+          "arquivo": "CAGEDEXC202605.7z",
+          "assinatura": "135734:20260630172158",
+          "coletado_em": "2026-12-08T22:57:59+00:00",
+          "competencia_divulgacao": "202605",
+          "linhas_agregadas": 70,
+          "origem": "/pdet/microdados/NOVO CAGED/2026/202605/CAGEDEXC202605.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 116,
+          "sha256": "4cc25292b1beeb1b1c354b56d2e167170e7dc494b1ebd94cf2b844615b5c725f",
+          "tipo": "EXC"
+        },
+        {
+          "arquivo": "CAGEDEXC202606.7z",
+          "assinatura": "121056:20260729173347",
+          "coletado_em": "2026-12-08T22:56:38+00:00",
+          "competencia_divulgacao": "202606",
+          "linhas_agregadas": 68,
+          "origem": "/pdet/microdados/NOVO CAGED/2026/202606/CAGEDEXC202606.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 158,
+          "sha256": "f5e761a370845a67b9db865c6b0019029a10d901512eab0c87831be19cd0f419",
+          "tipo": "EXC"
+        },
+        {
+          "arquivo": "CAGEDEXC202607.7z",
+          "assinatura": "134779:20260828173117",
+          "coletado_em": "2026-12-08T22:55:17+00:00",
+          "competencia_divulgacao": "202607",
+          "linhas_agregadas": 63,
+          "origem": "/pdet/microdados/NOVO CAGED/2026/202607/CAGEDEXC202607.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 77,
+          "sha256": "4f3a44592e191f5ce80fdbbf8361d1351a6af48b4ef04e45282043eec7d2527e",
+          "tipo": "EXC"
+        },
+        {
+          "arquivo": "CAGEDEXC202608.7z",
+          "assinatura": "137454:20260929174233",
+          "coletado_em": "2026-12-08T22:53:51+00:00",
+          "competencia_divulgacao": "202608",
+          "linhas_agregadas": 40,
+          "origem": "/pdet/microdados/NOVO CAGED/2026/202608/CAGEDEXC202608.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 85,
+          "sha256": "a8b85396bedbd1facfa40490c632aaab778fc2e971eebd45cd41f952557d67fe",
+          "tipo": "EXC"
+        },
+        {
+          "arquivo": "CAGEDEXC202609.7z",
+          "assinatura": "53017:20261104174703",
+          "coletado_em": "2026-12-08T22:52:37+00:00",
+          "competencia_divulgacao": "202609",
+          "linhas_agregadas": 15,
+          "origem": "/pdet/microdados/NOVO CAGED/2026/202609/CAGEDEXC202609.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 19,
+          "sha256": "96cd1af3eac03ec65e0dd12693f9fa4669ca3c049bbc21b6fc1d45f862124ba8",
+          "tipo": "EXC"
+        },
+        {
+          "arquivo": "CAGEDEXC202610.7z",
+          "assinatura": "20674:20261130173746",
+          "coletado_em": "2026-12-08T22:51:19+00:00",
+          "competencia_divulgacao": "202610",
+          "linhas_agregadas": 4,
+          "origem": "/pdet/microdados/NOVO CAGED/2026/202610/CAGEDEXC202610.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 4,
+          "sha256": "61221ca8e2abd2e3506ec16c6826c3535f42855648fa3b341ca7d914d91cc6af",
+          "tipo": "EXC"
+        },
+        {
+          "arquivo": "CAGEDFOR202411.7z",
+          "assinatura": "455124:20260616171033",
+          "coletado_em": "2026-12-08T23:21:41+00:00",
+          "competencia_divulgacao": "202411",
+          "linhas_agregadas": 269,
+          "origem": "/pdet/microdados/NOVO CAGED/2024/202411/CAGEDFOR202411.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 333,
+          "sha256": "9b48e245bf3d5b477f5fe40d7c995620c7a8b393356266834f96ad291e2479eb",
+          "tipo": "FOR"
+        },
+        {
+          "arquivo": "CAGEDFOR202412.7z",
+          "assinatura": "533176:20260616171136",
+          "coletado_em": "2026-12-08T23:20:33+00:00",
+          "competencia_divulgacao": "202412",
+          "linhas_agregadas": 363,
+          "origem": "/pdet/microdados/NOVO CAGED/2024/202412/CAGEDFOR202412.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 909,
+          "sha256": "a82995ec6b4f738b08f7ac79e3abfbcf96a6fecc22fa239e647d66e35ac77fd0",
+          "tipo": "FOR"
+        },
+        {
+          "arquivo": "CAGEDFOR202501.7z",
+          "assinatura": "544766:20260616171403",
+          "coletado_em": "2026-12-08T23:19:14+00:00",
+          "competencia_divulgacao": "202501",
+          "linhas_agregadas": 278,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202501/CAGEDFOR202501.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 813,
+          "sha256": "a0571a4aa51c75f0f2f16080c9a8f988f933cb8de35c41b83f56eba5ee14665c",
+          "tipo": "FOR"
+        },
+        {
+          "arquivo": "CAGEDFOR202502.7z",
+          "assinatura": "762643:20260616171520",
+          "coletado_em": "2026-12-08T23:17:47+00:00",
+          "competencia_divulgacao": "202502",
+          "linhas_agregadas": 461,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202502/CAGEDFOR202502.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 624,
+          "sha256": "58785636c533e1a01a8e35f87a431896eec3066873d21e6f96f2d22f62f3ca02",
+          "tipo": "FOR"
+        },
+        {
+          "arquivo": "CAGEDFOR202503.7z",
+          "assinatura": "858550:20260616171758",
+          "coletado_em": "2026-12-08T23:16:27+00:00",
+          "competencia_divulgacao": "202503",
+          "linhas_agregadas": 512,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202503/CAGEDFOR202503.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 754,
+          "sha256": "4dbd07f53d5dea581335c00b9094a1b2ec71cc5156580f4a3f502bc396bbfac6",
+          "tipo": "FOR"
+        },
+        {
+          "arquivo": "CAGEDFOR202504.7z",
+          "assinatura": "496301:20260616171903",
+          "coletado_em": "2026-12-08T23:15:08+00:00",
+          "competencia_divulgacao": "202504",
+          "linhas_agregadas": 289,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202504/CAGEDFOR202504.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 440,
+          "sha256": "f65b4a7c69462b4da3363854c2a5b3ee61aa4d7913b3a96f2f94f741e37ab514",
+          "tipo": "FOR"
+        },
+        {
+          "arquivo": "CAGEDFOR202505.7z",
+          "assinatura": "1445949:20260616171958",
+          "coletado_em": "2026-12-08T23:13:51+00:00",
+          "competencia_divulgacao": "202505",
+          "linhas_agregadas": 673,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202505/CAGEDFOR202505.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 1069,
+          "sha256": "f90184801ef087fab2aa46ec40ec302104dc752f0162b1f31a68e58e41fa829c",
+          "tipo": "FOR"
+        },
+        {
+          "arquivo": "CAGEDFOR202506.7z",
+          "assinatura": "667427:20260616172230",
+          "coletado_em": "2026-12-08T23:12:34+00:00",
+          "competencia_divulgacao": "202506",
+          "linhas_agregadas": 428,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202506/CAGEDFOR202506.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 702,
+          "sha256": "b0cc3796e54eccca4432bc66a6c404fe5fd569f67e368c89a93741d6cdc6d39a",
+          "tipo": "FOR"
+        },
+        {
+          "arquivo": "CAGEDFOR202507.7z",
+          "assinatura": "933977:20260616172449",
+          "coletado_em": "2026-12-08T23:11:16+00:00",
+          "competencia_divulgacao": "202507",
+          "linhas_agregadas": 544,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202507/CAGEDFOR202507.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 1782,
+          "sha256": "bda16b7a3934a90f43f2e8c99faa17ec4d059209372880aaed3c3ce22f8ab036",
+          "tipo": "FOR"
+        },
+        {
+          "arquivo": "CAGEDFOR202508.7z",
+          "assinatura": "561394:20260616172551",
+          "coletado_em": "2026-12-08T23:09:57+00:00",
+          "competencia_divulgacao": "202508",
+          "linhas_agregadas": 427,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202508/CAGEDFOR202508.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 658,
+          "sha256": "364090363997d9075080caeb43fc4a1264a26b0c5786900d92400ad775c8637e",
+          "tipo": "FOR"
+        },
+        {
+          "arquivo": "CAGEDFOR202509.7z",
+          "assinatura": "655984:20260616172732",
+          "coletado_em": "2026-12-08T23:08:39+00:00",
+          "competencia_divulgacao": "202509",
+          "linhas_agregadas": 427,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202509/CAGEDFOR202509.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 662,
+          "sha256": "10119b008d43af3d5a3c53c744a95fe87815cbc125cb82c87ae98be00e9a12e6",
+          "tipo": "FOR"
+        },
+        {
+          "arquivo": "CAGEDFOR202510.7z",
+          "assinatura": "490615:20251127172734",
+          "coletado_em": "2026-12-08T23:07:20+00:00",
+          "competencia_divulgacao": "202510",
+          "linhas_agregadas": 388,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202510/CAGEDFOR202510.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 461,
+          "sha256": "dc34aafe79049510f9719d169b53fd6affaa4376133b360dcd1ca1378008fcb6",
+          "tipo": "FOR"
+        },
+        {
+          "arquivo": "CAGEDFOR202511.7z",
+          "assinatura": "595004:20260616174852",
+          "coletado_em": "2026-12-08T23:06:09+00:00",
+          "competencia_divulgacao": "202511",
+          "linhas_agregadas": 440,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202511/CAGEDFOR202511.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 625,
+          "sha256": "ed89a6a19c366f46615725b83140d5acf0d9858fcc5ac43b0e9d772f610187b7",
+          "tipo": "FOR"
+        },
+        {
+          "arquivo": "CAGEDFOR202512.7z",
+          "assinatura": "543024:20260616175020",
+          "coletado_em": "2026-12-08T23:05:03+00:00",
+          "competencia_divulgacao": "202512",
+          "linhas_agregadas": 344,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202512/CAGEDFOR202512.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 464,
+          "sha256": "6c87583bbe19b7fcae2c936ed35bda6f68c4245d2498eb576cfb89fb58212639",
+          "tipo": "FOR"
+        },
+        {
+          "arquivo": "CAGEDFOR202601.7z",
+          "assinatura": "633384:20260616175141",
+          "coletado_em": "2026-12-08T23:03:45+00:00",
+          "competencia_divulgacao": "202601",
+          "linhas_agregadas": 359,
+          "origem": "/pdet/microdados/NOVO CAGED/2026/202601/CAGEDFOR202601.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 1104,
+          "sha256": "fb642eb5effa24ebc10f465090f6741954cea6a613d0375424206afe2712705f",
+          "tipo": "FOR"
+        },
+        {
+          "arquivo": "CAGEDFOR202602.7z",
+          "assinatura": "945794:20260616175234",
+          "coletado_em": "2026-12-08T23:02:22+00:00",
+          "competencia_divulgacao": "202602",
+          "linhas_agregadas": 500,
+          "origem": "/pdet/microdados/NOVO CAGED/2026/202602/CAGEDFOR202602.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 687,
+          "sha256": "a193ad2b3f689fabd4ba3b8d907694090a23d7ef3bdb5c3f00f0df1939fca1c3",
+          "tipo": "FOR"
+        },
+        {
+          "arquivo": "CAGEDFOR202603.7z",
+          "assinatura": "915687:20260616175337",
+          "coletado_em": "2026-12-08T23:00:55+00:00",
+          "competencia_divulgacao": "202603",
+          "linhas_agregadas": 628,
+          "origem": "/pdet/microdados/NOVO CAGED/2026/202603/CAGEDFOR202603.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 1176,
+          "sha256": "a55043dda621f9973f5e4b93a95234896bbc02ba22982ce7e5021b011f7e8bb2",
+          "tipo": "FOR"
+        },
+        {
+          "arquivo": "CAGEDFOR202604.7z",
+          "assinatura": "783837:20260616175430",
+          "coletado_em": "2026-12-08T22:59:20+00:00",
+          "competencia_divulgacao": "202604",
+          "linhas_agregadas": 480,
+          "origem": "/pdet/microdados/NOVO CAGED/2026/202604/CAGEDFOR202604.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 1016,
+          "sha256": "5e3194f7ebdecfd79e16a64cdb7b194dc6c92b847b211defdc1bd01d2b89e5fa",
+          "tipo": "FOR"
+        },
+        {
+          "arquivo": "CAGEDFOR202605.7z",
+          "assinatura": "969575:20260630172159",
+          "coletado_em": "2026-12-08T22:58:04+00:00",
+          "competencia_divulgacao": "202605",
+          "linhas_agregadas": 574,
+          "origem": "/pdet/microdados/NOVO CAGED/2026/202605/CAGEDFOR202605.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 784,
+          "sha256": "ca02436e407e6c54a5dd54a2494e5f377b244fc4473fa2cca7ab05ce6d35929b",
+          "tipo": "FOR"
+        },
+        {
+          "arquivo": "CAGEDFOR202606.7z",
+          "assinatura": "801670:20260729173347",
+          "coletado_em": "2026-12-08T22:56:44+00:00",
+          "competencia_divulgacao": "202606",
+          "linhas_agregadas": 494,
+          "origem": "/pdet/microdados/NOVO CAGED/2026/202606/CAGEDFOR202606.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 734,
+          "sha256": "1dfa84365addc09bfd65e89eb49bff48d4a4e2ed2ebe8dfccabe7cd57e195eab",
+          "tipo": "FOR"
+        },
+        {
+          "arquivo": "CAGEDFOR202607.7z",
+          "assinatura": "940069:20260828173118",
+          "coletado_em": "2026-12-08T22:55:22+00:00",
+          "competencia_divulgacao": "202607",
+          "linhas_agregadas": 482,
+          "origem": "/pdet/microdados/NOVO CAGED/2026/202607/CAGEDFOR202607.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 764,
+          "sha256": "ae99cbfb956bd1a77e618a86e5d172154c2cfd00938a593d230f6856d43b2d02",
+          "tipo": "FOR"
+        },
+        {
+          "arquivo": "CAGEDFOR202608.7z",
+          "assinatura": "658739:20260929174234",
+          "coletado_em": "2026-12-08T22:53:57+00:00",
+          "competencia_divulgacao": "202608",
+          "linhas_agregadas": 462,
+          "origem": "/pdet/microdados/NOVO CAGED/2026/202608/CAGEDFOR202608.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 768,
+          "sha256": "953c103fa2dd46633f0711ea3c114637a6897114df5fac9558b955d36c671951",
+          "tipo": "FOR"
+        },
+        {
+          "arquivo": "CAGEDFOR202609.7z",
+          "assinatura": "1056240:20261104174705",
+          "coletado_em": "2026-12-08T22:52:42+00:00",
+          "competencia_divulgacao": "202609",
+          "linhas_agregadas": 650,
+          "origem": "/pdet/microdados/NOVO CAGED/2026/202609/CAGEDFOR202609.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 914,
+          "sha256": "2646a98e115577be8606fb0f3ba772a2e5dde7e749211a35065f2cce8f13c056",
+          "tipo": "FOR"
+        },
+        {
+          "arquivo": "CAGEDFOR202610.7z",
+          "assinatura": "1996265:20261130173806",
+          "coletado_em": "2026-12-08T22:51:30+00:00",
+          "competencia_divulgacao": "202610",
+          "linhas_agregadas": 1659,
+          "origem": "/pdet/microdados/NOVO CAGED/2026/202610/CAGEDFOR202610.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 2442,
+          "sha256": "5ddd7666dcaa6f57e232ad5c8af25f8c8251adef4f27c57791ec7a1d80b1f37b",
+          "tipo": "FOR"
+        },
+        {
+          "arquivo": "CAGEDMOV202411.7z",
+          "assinatura": "48630492:20260616171034",
+          "coletado_em": "2026-12-08T23:22:47+00:00",
+          "competencia_divulgacao": "202411",
+          "linhas_agregadas": 6126,
+          "origem": "/pdet/microdados/NOVO CAGED/2024/202411/CAGEDMOV202411.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 23106,
+          "sha256": "b27ab71f24f67ed59461b77a26ea52ba153ff5960260c480ffc40f5de332b213",
+          "tipo": "MOV"
+        },
+        {
+          "arquivo": "CAGEDMOV202412.7z",
+          "assinatura": "45136741:20260616171138",
+          "coletado_em": "2026-12-08T23:21:33+00:00",
+          "competencia_divulgacao": "202412",
+          "linhas_agregadas": 5263,
+          "origem": "/pdet/microdados/NOVO CAGED/2024/202412/CAGEDMOV202412.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 18327,
+          "sha256": "e09378800b1d2719cea67649c5b0a4927263bb740a07c9be233032f243ce2361",
+          "tipo": "MOV"
+        },
+        {
+          "arquivo": "CAGEDMOV202501.7z",
+          "assinatura": "55719173:20260616171404",
+          "coletado_em": "2026-12-08T23:20:26+00:00",
+          "competencia_divulgacao": "202501",
+          "linhas_agregadas": 6817,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202501/CAGEDMOV202501.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 24626,
+          "sha256": "1a1a8923df13ac4ffd93301d3ee8653719db43de3767a5bd23b11a17c4789094",
+          "tipo": "MOV"
+        },
+        {
+          "arquivo": "CAGEDMOV202502.7z",
+          "assinatura": "60011810:20260616171522",
+          "coletado_em": "2026-12-08T23:19:05+00:00",
+          "competencia_divulgacao": "202502",
+          "linhas_agregadas": 6980,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202502/CAGEDMOV202502.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 26866,
+          "sha256": "d49562ef9b0cea8e660e3baf25abe809885db20ed05c957d09bb87b34dac26b7",
+          "tipo": "MOV"
+        },
+        {
+          "arquivo": "CAGEDMOV202503.7z",
+          "assinatura": "55662990:20260616171800",
+          "coletado_em": "2026-12-08T23:17:39+00:00",
+          "competencia_divulgacao": "202503",
+          "linhas_agregadas": 6824,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202503/CAGEDMOV202503.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 26584,
+          "sha256": "f9cc175b883ce3e512c0fdf2bf8dcd9b6c51a32878fc46887e6de8c769690a5f",
+          "tipo": "MOV"
+        },
+        {
+          "arquivo": "CAGEDMOV202504.7z",
+          "assinatura": "54571341:20260616171905",
+          "coletado_em": "2026-12-08T23:16:17+00:00",
+          "competencia_divulgacao": "202504",
+          "linhas_agregadas": 6567,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202504/CAGEDMOV202504.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 24150,
+          "sha256": "7fb7b1dedaa78e8be1650af8aec61565822a6bdf0f0bd6e513cf9aaa47558a1c",
+          "tipo": "MOV"
+        },
+        {
+          "arquivo": "CAGEDMOV202505.7z",
+          "assinatura": "53785854:20260616172000",
+          "coletado_em": "2026-12-08T23:15:00+00:00",
+          "competencia_divulgacao": "202505",
+          "linhas_agregadas": 6639,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202505/CAGEDMOV202505.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 26461,
+          "sha256": "e621001898a53abc8ea13343d7753738fbb9a2c92ca43300f6e4b6a089341e67",
+          "tipo": "MOV"
+        },
+        {
+          "arquivo": "CAGEDMOV202506.7z",
+          "assinatura": "50842824:20260616172231",
+          "coletado_em": "2026-12-08T23:13:42+00:00",
+          "competencia_divulgacao": "202506",
+          "linhas_agregadas": 6634,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202506/CAGEDMOV202506.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 26199,
+          "sha256": "168f4ae452f95c13727184ed59704c82d0a7e8d6cdb862540aec3e7d4c206ecc",
+          "tipo": "MOV"
+        },
+        {
+          "arquivo": "CAGEDMOV202507.7z",
+          "assinatura": "54073599:20260616172451",
+          "coletado_em": "2026-12-08T23:12:26+00:00",
+          "competencia_divulgacao": "202507",
+          "linhas_agregadas": 6749,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202507/CAGEDMOV202507.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 26185,
+          "sha256": "fe73a80b86e958a83f28425d80ec782864d2cc0576b919a3ac1f518b3a45686a",
+          "tipo": "MOV"
+        },
+        {
+          "arquivo": "CAGEDMOV202508.7z",
+          "assinatura": "53665905:20260616172552",
+          "coletado_em": "2026-12-08T23:11:07+00:00",
+          "competencia_divulgacao": "202508",
+          "linhas_agregadas": 6890,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202508/CAGEDMOV202508.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 26587,
+          "sha256": "cd624378a53c48de4a6eb65079d20169180d58c7170a16aa01e620037bb73de6",
+          "tipo": "MOV"
+        },
+        {
+          "arquivo": "CAGEDMOV202509.7z",
+          "assinatura": "53975596:20260616172734",
+          "coletado_em": "2026-12-08T23:09:49+00:00",
+          "competencia_divulgacao": "202509",
+          "linhas_agregadas": 6931,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202509/CAGEDMOV202509.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 27066,
+          "sha256": "34ae7001305872a95214bb0598dab76bc87596fa13ed6520cd80b063671046c8",
+          "tipo": "MOV"
+        },
+        {
+          "arquivo": "CAGEDMOV202510.7z",
+          "assinatura": "54992736:20251127172750",
+          "coletado_em": "2026-12-08T23:08:31+00:00",
+          "competencia_divulgacao": "202510",
+          "linhas_agregadas": 6941,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202510/CAGEDMOV202510.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 26583,
+          "sha256": "0458f5a2073c4ceb41ee4b936ef11f07d3886304af2bc3493e7b0c13f7709ae6",
+          "tipo": "MOV"
+        },
+        {
+          "arquivo": "CAGEDMOV202511.7z",
+          "assinatura": "47598690:20260616174853",
+          "coletado_em": "2026-12-08T23:07:12+00:00",
+          "competencia_divulgacao": "202511",
+          "linhas_agregadas": 6327,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202511/CAGEDMOV202511.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 25706,
+          "sha256": "568331592cdd7a5749ebaf3d63a791ad69fe43b94ad10063f049138d6b7038a5",
+          "tipo": "MOV"
+        },
+        {
+          "arquivo": "CAGEDMOV202512.7z",
+          "assinatura": "44879645:20260616175021",
+          "coletado_em": "2026-12-08T23:06:01+00:00",
+          "competencia_divulgacao": "202512",
+          "linhas_agregadas": 5650,
+          "origem": "/pdet/microdados/NOVO CAGED/2025/202512/CAGEDMOV202512.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 19926,
+          "sha256": "b6222e474ca881664903dc2ee3f6e6151a6a4b680e5dba08820cd9240c2036e2",
+          "tipo": "MOV"
+        },
+        {
+          "arquivo": "CAGEDMOV202601.7z",
+          "assinatura": "52965302:20260616175142",
+          "coletado_em": "2026-12-08T23:04:55+00:00",
+          "competencia_divulgacao": "202601",
+          "linhas_agregadas": 6869,
+          "origem": "/pdet/microdados/NOVO CAGED/2026/202601/CAGEDMOV202601.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 24933,
+          "sha256": "9f9bf39e7a0e2703632e4bf0f203b626e30963c9a618757840ee4a8eb552bb4a",
+          "tipo": "MOV"
+        },
+        {
+          "arquivo": "CAGEDMOV202602.7z",
+          "assinatura": "55543328:20260616175236",
+          "coletado_em": "2026-12-08T23:03:37+00:00",
+          "competencia_divulgacao": "202602",
+          "linhas_agregadas": 7017,
+          "origem": "/pdet/microdados/NOVO CAGED/2026/202602/CAGEDMOV202602.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 26063,
+          "sha256": "8e6c00142d62162271cd244ad5019482336140a00113635bb93e15a242b6b4f7",
+          "tipo": "MOV"
+        },
+        {
+          "arquivo": "CAGEDMOV202603.7z",
+          "assinatura": "59393453:20260616175339",
+          "coletado_em": "2026-12-08T23:02:14+00:00",
+          "competencia_divulgacao": "202603",
+          "linhas_agregadas": 7330,
+          "origem": "/pdet/microdados/NOVO CAGED/2026/202603/CAGEDMOV202603.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 29780,
+          "sha256": "9851c1f07b5f7b7c07d24b5146d64c6b7cfea76ba0344d8514119dba001a2d57",
+          "tipo": "MOV"
+        },
+        {
+          "arquivo": "CAGEDMOV202604.7z",
+          "assinatura": "54955632:20260616175432",
+          "coletado_em": "2026-12-08T23:00:45+00:00",
+          "competencia_divulgacao": "202604",
+          "linhas_agregadas": 7039,
+          "origem": "/pdet/microdados/NOVO CAGED/2026/202604/CAGEDMOV202604.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 25874,
+          "sha256": "2fb853d922027390ecbdc46d17063597137c688f21cfa94debad62beba16c4ae",
+          "tipo": "MOV"
+        },
+        {
+          "arquivo": "CAGEDMOV202605.7z",
+          "assinatura": "53576799:20260630172157",
+          "coletado_em": "2026-12-08T22:59:12+00:00",
+          "competencia_divulgacao": "202605",
+          "linhas_agregadas": 7032,
+          "origem": "/pdet/microdados/NOVO CAGED/2026/202605/CAGEDMOV202605.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 26251,
+          "sha256": "e3f5317074d0cf48037e82f41fbec7199c5e9273689403c75f3af1ef3fe06d91",
+          "tipo": "MOV"
+        },
+        {
+          "arquivo": "CAGEDMOV202606.7z",
+          "assinatura": "53059747:20260729173349",
+          "coletado_em": "2026-12-08T22:57:55+00:00",
+          "competencia_divulgacao": "202606",
+          "linhas_agregadas": 7127,
+          "origem": "/pdet/microdados/NOVO CAGED/2026/202606/CAGEDMOV202606.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 27589,
+          "sha256": "3e2f9294cad913f8398f6a07033f6a6fedd5150f3b2d8beb10243e3d70c2f690",
+          "tipo": "MOV"
+        },
+        {
+          "arquivo": "CAGEDMOV202607.7z",
+          "assinatura": "55197862:20260828173117",
+          "coletado_em": "2026-12-08T22:56:34+00:00",
+          "competencia_divulgacao": "202607",
+          "linhas_agregadas": 7280,
+          "origem": "/pdet/microdados/NOVO CAGED/2026/202607/CAGEDMOV202607.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 28603,
+          "sha256": "ab0d31468bc981d26196c73afc20e5b77b55de534b04b20cc9fb50d85293ad97",
+          "tipo": "MOV"
+        },
+        {
+          "arquivo": "CAGEDMOV202608.7z",
+          "assinatura": "50894750:20260929174232",
+          "coletado_em": "2026-12-08T22:55:14+00:00",
+          "competencia_divulgacao": "202608",
+          "linhas_agregadas": 7141,
+          "origem": "/pdet/microdados/NOVO CAGED/2026/202608/CAGEDMOV202608.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 28057,
+          "sha256": "18b52ae487c840afb392295660d451d27eba644fead114c257adab73e0494dcd",
+          "tipo": "MOV"
+        },
+        {
+          "arquivo": "CAGEDMOV202609.7z",
+          "assinatura": "49478375:20261104174702",
+          "coletado_em": "2026-12-08T22:53:48+00:00",
+          "competencia_divulgacao": "202609",
+          "linhas_agregadas": 7036,
+          "origem": "/pdet/microdados/NOVO CAGED/2026/202609/CAGEDMOV202609.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 27599,
+          "sha256": "967a29800166b32ba4f9d786e95b53122eed6dbd78ca94da783290d67cd5d50d",
+          "tipo": "MOV"
+        },
+        {
+          "arquivo": "CAGEDMOV202610.7z",
+          "assinatura": "48303420:20261130173737",
+          "coletado_em": "2026-12-08T22:52:34+00:00",
+          "competencia_divulgacao": "202610",
+          "linhas_agregadas": 6687,
+          "origem": "/pdet/microdados/NOVO CAGED/2026/202610/CAGEDMOV202610.7z",
+          "registros_competencia_incoerente": 0,
+          "registros_uf": 25608,
+          "sha256": "e95f172377fa8c92ea477c157cc9dae2a40aba4e5d0852b99ed28efc73cebe95",
+          "tipo": "MOV"
+        }
+      ],
+      "competencia_inicial": "202411",
+      "competencia_mais_recente": "202610",
+      "competencias": 24,
+      "fonte": "Novo Caged — microdados PDET/MTE",
+      "metodo": "Download automatizado por FTP anônimo (modo passivo) dos arquivos oficiais .7z",
+      "status": "disponivel"
     },
     "codigos": {
-      "status": "indisponivel"
+      "cbo_ocupacoes": {
+        "coletado_em": "2026-12-08T22:51:15+00:00",
+        "fonte": "Leiaute Novo Caged (PDET/MTE)",
+        "origem": "/pdet/microdados/NOVO CAGED/Layout Não-identificado Novo Caged Movimentação.xlsx",
+        "registros": 2778,
+        "sha256_leiaute": "0490f7ef84fd05db2d89cf22f56d8cf7262ceb14c9d7db1cca2bae422e6423ce"
+      },
+      "cnae_divisoes": {
+        "coletado_em": "2026-12-08T22:51:16+00:00",
+        "fonte": "IBGE — API CNAE v2",
+        "origem": "https://servicodados.ibge.gov.br/api/v2/cnae/divisoes",
+        "registros": 87
+      },
+      "cnae_secoes": {
+        "coletado_em": "2026-12-08T22:51:14+00:00",
+        "fonte": "Leiaute Novo Caged (PDET/MTE)",
+        "origem": "/pdet/microdados/NOVO CAGED/Layout Não-identificado Novo Caged Movimentação.xlsx",
+        "registros": 22,
+        "sha256_leiaute": "0490f7ef84fd05db2d89cf22f56d8cf7262ceb14c9d7db1cca2bae422e6423ce"
+      },
+      "cnae_subclasses": {
+        "coletado_em": "2026-12-08T22:51:15+00:00",
+        "fonte": "Leiaute Novo Caged (PDET/MTE)",
+        "origem": "/pdet/microdados/NOVO CAGED/Layout Não-identificado Novo Caged Movimentação.xlsx",
+        "registros": 1357,
+        "sha256_leiaute": "0490f7ef84fd05db2d89cf22f56d8cf7262ceb14c9d7db1cca2bae422e6423ce"
+      }
     },
     "geografia": {
-      "motivo": "A lista de municípios e a malha do IBGE ainda não foram coletadas. Execute o workflow “Atualizar dados”.",
-      "status": "indisponivel"
+      "coletado_em": "2026-12-08T22:48:58+00:00",
+      "feicoes": 224,
+      "fonte": "IBGE — API de Malhas Geográficas v3",
+      "municipios": {
+        "coletado_em": "2026-12-08T22:46:41+00:00",
+        "fonte": "IBGE — API de Localidades v1",
+        "registros": 224,
+        "sha256_bruto": "f485605d2fd236462fb59f1c61dceed09aa105dc6b0c9224a60745277a3db8bb",
+        "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados/22/municipios"
+      },
+      "periodo_malha": "2022",
+      "qualidade": "intermediaria",
+      "sha256_bruto": "67639849b3f900062ab35204bfbcd746d0aa891a6abfb185c4b5dd5ec2a87fb1",
+      "sha256_publicado": "7a8fa058f944f760bfcfb105a4b0aefb29ea122af2dee3732a386d0c163faddd",
+      "simplificacao": "mapshaper -simplify 12% keep-shapes",
+      "status": "disponivel",
+      "url": "https://servicodados.ibge.gov.br/api/v3/malhas/estados/22?periodo=2022&intrarregiao=municipio&qualidade=intermediaria&formato=application%2Fvnd.geo%2Bjson"
     },
     "territorios": {
       "justificativa": "A composição municipal dos Territórios de Desenvolvimento não pôde ser verificada na fonte oficial do Estado do Piauí. O recorte municipal permanece disponível.",
@@ -31,19 +943,89 @@
   },
   "projeto": "Dinâmicas do Trabalho Piauiense",
   "reconciliacao": [],
-  "ultima_coleta_bem_sucedida": null,
+  "ultima_coleta_bem_sucedida": "2026-12-08T23:22:50+00:00",
   "validacao": {
     "resultado": "aprovado",
     "verificacoes": [
       {
-        "detalhe": "lista de municípios ainda não coletada",
-        "resultado": "aviso",
+        "detalhe": "224 municípios, sem duplicatas",
+        "resultado": "aprovado",
         "verificacao": "municipios.cobertura"
       },
       {
-        "detalhe": "sem dados do Novo Caged publicados",
+        "detalhe": "códigos IBGE de 7 dígitos",
+        "resultado": "aprovado",
+        "verificacao": "municipios.chave"
+      },
+      {
+        "detalhe": "224 feições = lista IBGE",
+        "resultado": "aprovado",
+        "verificacao": "geometria.cobertura"
+      },
+      {
+        "detalhe": "202411–202610 (24 competências)",
+        "resultado": "aprovado",
+        "verificacao": "caged.competencias_continuas"
+      },
+      {
+        "detalhe": "vetores do tamanho da série",
+        "resultado": "aprovado",
+        "verificacao": "caged.com_ajustes.esquema"
+      },
+      {
+        "detalhe": "saldo = admissões − desligamentos",
+        "resultado": "aprovado",
+        "verificacao": "caged.com_ajustes.saldo"
+      },
+      {
+        "detalhe": "contagens não negativas (movimentações)",
+        "resultado": "aprovado",
+        "verificacao": "caged.com_ajustes.unidade"
+      },
+      {
+        "detalhe": "vetores do tamanho da série",
+        "resultado": "aprovado",
+        "verificacao": "caged.sem_ajustes.esquema"
+      },
+      {
+        "detalhe": "saldo = admissões − desligamentos",
+        "resultado": "aprovado",
+        "verificacao": "caged.sem_ajustes.saldo"
+      },
+      {
+        "detalhe": "contagens não negativas (movimentações)",
+        "resultado": "aprovado",
+        "verificacao": "caged.sem_ajustes.unidade"
+      },
+      {
+        "detalhe": "Σ municípios + não identificados = total estadual",
+        "resultado": "aprovado",
+        "verificacao": "caged.totalizacao_municipal"
+      },
+      {
+        "detalhe": "todas as chaves são municípios do PI",
+        "resultado": "aprovado",
+        "verificacao": "caged.chaves_municipais"
+      },
+      {
+        "detalhe": "Σ seções = total por município e período",
+        "resultado": "aprovado",
+        "verificacao": "caged.totalizacao_setorial"
+      },
+      {
+        "detalhe": "detalhe setorial fecha com o total",
+        "resultado": "aprovado",
+        "verificacao": "caged.totalizacao_detalhe"
+      },
+      {
+        "detalhe": "nenhuma chave duplicada",
+        "resultado": "aprovado",
+        "verificacao": "warehouse.duplicatas"
+      },
+      {
+        "detalhe": "nenhuma publicação oficial registrada em config/reconciliacao_oficial.csv para as competências publicadas",
         "resultado": "aviso",
-        "verificacao": "caged.disponibilidade"
+        "verificacao": "reconciliacao"
       }
     ]
   }

@@ -1,0 +1,29 @@
+{
+  "cbo_ocupacoes": {
+    "coletado_em": "2026-12-08T22:51:15+00:00",
+    "fonte": "Leiaute Novo Caged (PDET/MTE)",
+    "origem": "/pdet/microdados/NOVO CAGED/Layout Não-identificado Novo Caged Movimentação.xlsx",
+    "registros": 2778,
+    "sha256_leiaute": "0490f7ef84fd05db2d89cf22f56d8cf7262ceb14c9d7db1cca2bae422e6423ce"
+  },
+  "cnae_divisoes": {
+    "coletado_em": "2026-12-08T22:51:16+00:00",
+    "fonte": "IBGE — API CNAE v2",
+    "origem": "https://servicodados.ibge.gov.br/api/v2/cnae/divisoes",
+    "registros": 87
+  },
+  "cnae_secoes": {
+    "coletado_em": "2026-12-08T22:51:14+00:00",
+    "fonte": "Leiaute Novo Caged (PDET/MTE)",
+    "origem": "/pdet/microdados/NOVO CAGED/Layout Não-identificado Novo Caged Movimentação.xlsx",
+    "registros": 22,
+    "sha256_leiaute": "0490f7ef84fd05db2d89cf22f56d8cf7262ceb14c9d7db1cca2bae422e6423ce"
+  },
+  "cnae_subclasses": {
+    "coletado_em": "2026-12-08T22:51:15+00:00",
+    "fonte": "Leiaute Novo Caged (PDET/MTE)",
+    "origem": "/pdet/microdados/NOVO CAGED/Layout Não-identificado Novo Caged Movimentação.xlsx",
+    "registros": 1357,
+    "sha256_leiaute": "0490f7ef84fd05db2d89cf22f56d8cf7262ceb14c9d7db1cca2bae422e6423ce"
+  }
+}

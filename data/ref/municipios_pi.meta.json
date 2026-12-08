@@ -1,0 +1,7 @@
+{
+  "coletado_em": "2026-12-08T22:46:41+00:00",
+  "fonte": "IBGE — API de Localidades v1",
+  "registros": 224,
+  "sha256_bruto": "f485605d2fd236462fb59f1c61dceed09aa105dc6b0c9224a60745277a3db8bb",
+  "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados/22/municipios"
+}

@@ -1,0 +1,11 @@
+{
+  "coletado_em": "2026-12-08T22:48:58+00:00",
+  "feicoes": 224,
+  "fonte": "IBGE — API de Malhas Geográficas v3",
+  "periodo_malha": "2022",
+  "qualidade": "intermediaria",
+  "sha256_bruto": "67639849b3f900062ab35204bfbcd746d0aa891a6abfb185c4b5dd5ec2a87fb1",
+  "sha256_publicado": "7a8fa058f944f760bfcfb105a4b0aefb29ea122af2dee3732a386d0c163faddd",
+  "simplificacao": "mapshaper -simplify 12% keep-shapes",
+  "url": "https://servicodados.ibge.gov.br/api/v3/malhas/estados/22?periodo=2022&intrarregiao=municipio&qualidade=intermediaria&formato=application%2Fvnd.geo%2Bjson"
+}
