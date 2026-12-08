@@ -1,0 +1,23 @@
+# Metadados da composição municipal dos Territórios de Desenvolvimento (TD) do Piauí.
+#
+# Base legal identificada: Lei Complementar estadual nº 87, de 22/08/2007, e
+# Lei estadual nº 6.967, de 03/04/2017.
+#
+# SITUAÇÃO: a composição município → território NÃO foi verificada na fonte
+# oficial do Estado (Seplan-PI / Assembleia Legislativa) durante a construção
+# deste projeto, porque esses domínios estavam inacessíveis no ambiente de
+# desenvolvimento. Por isso o filtro territorial é publicado DESABILITADO.
+#
+# Para habilitar:
+#  1. Obtenha o anexo oficial vigente com a composição municipal.
+#  2. Preencha config/territorios_desenvolvimento.csv (224 linhas, uma por município).
+#  3. Preencha os campos abaixo e altere `verificado` para true.
+#  4. Rode `python -m pipeline.run territorios` — a validação exige 224 municípios,
+#     cada um associado a exatamente um território, códigos IBGE válidos.
+
+verificado = false
+referencia_legal = "LC 87/2007 e Lei 6.967/2017 (Piauí)"
+fonte_url = ""
+data_consulta = ""
+cobertura = ""
+justificativa_desabilitado = "A composição municipal dos Territórios de Desenvolvimento não pôde ser verificada na fonte oficial do Estado do Piauí. O recorte municipal permanece disponível."

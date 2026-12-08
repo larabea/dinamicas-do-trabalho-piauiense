@@ -1,0 +1,27 @@
+{
+  "name": "dinamicas-do-trabalho-piauiense",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Monitor mensal das admissões, dos desligamentos e do saldo do emprego formal no Piauí (Novo Caged/MTE).",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "tsc --noEmit",
+    "geo:simplificar": "mapshaper"
+  },
+  "dependencies": {
+    "astro": "7.4.14",
+    "echarts": "6.1.0",
+    "maplibre-gl": "6.21.0"
+  },
+  "devDependencies": {
+    "mapshaper": "0.8.21",
+    "typescript": "5.9.3"
+  }
+}

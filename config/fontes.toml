@@ -1,0 +1,92 @@
+# Configuração versionada das fontes de dados.
+# Qualquer alteração aqui deve ser acompanhada de atualização em docs/fontes.md.
+# Nenhuma fonte deste projeto exige chave ou credencial.
+
+[projeto]
+uf_codigo = 22
+uf_sigla = "PI"
+uf_nome = "Piauí"
+municipios_esperados = 224
+# Janela inicial do histórico (competências). O histórico é ampliado de forma
+# incremental: cada execução processa no máximo `max_competencias_por_execucao`
+# competências ainda não processadas, da mais recente para a mais antiga.
+janela_inicial_competencias = 24
+max_competencias_por_execucao = 6
+# Primeira competência do Novo Caged.
+primeira_competencia_novo_caged = "202001"
+
+[rede]
+tentativas = 4
+espera_inicial_segundos = 5
+fator_espera = 3
+timeout_segundos = 120
+user_agent = "dinamicas-do-trabalho-piauiense/1.0 (+https://github.com/; projeto independente)"
+
+# ---------------------------------------------------------------------------
+# IBGE — API de Localidades (v1)
+# Documentação: https://servicodados.ibge.gov.br/api/docs/localidades
+[ibge_localidades]
+metodo = "API REST pública (JSON), sem autenticação, sem paginação"
+url_municipios_uf = "https://servicodados.ibge.gov.br/api/v1/localidades/estados/{uf}/municipios"
+
+# IBGE — API de Malhas Geográficas (v3)
+# Documentação: https://servicodados.ibge.gov.br/api/docs/malhas?versao=3
+# Parâmetros documentados: periodo, intrarregiao, qualidade, formato.
+[ibge_malhas]
+metodo = "API REST pública (GeoJSON), sem autenticação, sem paginação"
+url_malha_uf = "https://servicodados.ibge.gov.br/api/v3/malhas/estados/{uf}"
+periodo = "2024"
+intrarregiao = "municipio"
+qualidade = "intermediaria"
+formato = "application/vnd.geo+json"
+# Simplificação aplicada (mapshaper, preservando topologia entre vizinhos).
+simplificacao_percentual = "12%"
+
+# IBGE — API de CNAE (v2), usada como alternativa para descrições de seções e
+# divisões quando a planilha de leiaute do Novo Caged não trouxer a tabela.
+# Documentação: https://servicodados.ibge.gov.br/api/docs/cnae?versao=2
+[ibge_cnae]
+metodo = "API REST pública (JSON), sem autenticação, sem paginação"
+url_secoes = "https://servicodados.ibge.gov.br/api/v2/cnae/secoes"
+url_divisoes = "https://servicodados.ibge.gov.br/api/v2/cnae/divisoes"
+
+# ---------------------------------------------------------------------------
+# Novo Caged — microdados oficiais do PDET/MTE
+# Página oficial: https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/estatisticas-trabalho/microdados-rais-e-caged
+# Arquivos .txt delimitados por ";" e codificados em UTF-8, compactados em .7z.
+[caged]
+metodo = "Download automatizado por FTP anônimo (modo passivo) dos arquivos oficiais .7z"
+ftp_host = "ftp.mtps.gov.br"
+ftp_diretorio_base = "/pdet/microdados/NOVO CAGED"
+# Estrutura: {base}/{AAAA}/{AAAAMM}/CAGEDMOV{AAAAMM}.7z, CAGEDFOR{AAAAMM}.7z, CAGEDEXC{AAAAMM}.7z
+padrao_arquivo = "CAGED{tipo}{competencia}.7z"
+tipos = ["MOV", "FOR", "EXC"]
+delimitador = ";"
+codificacao = "utf-8"
+# Padrões (sem acento, minúsculas) usados para localizar a planilha de leiaute
+# com as tabelas de códigos, publicada na pasta base do FTP.
+leiaute_padrao_nome = ["layout", "movimenta"]
+pagina_oficial = "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/estatisticas-trabalho/microdados-rais-e-caged"
+pagina_divulgacao = "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/estatisticas-trabalho/novo-caged"
+
+[caged.colunas_obrigatorias]
+# Nomes normalizados (sem acentos, minúsculas, sem espaços)
+todos = ["competenciamov", "uf", "municipio", "secao", "subclasse", "saldomovimentacao", "cbo2002ocupacao"]
+
+[ocupacoes]
+# Limites mínimos documentados em docs/metodologia.md
+minimo_movimentacoes_ranking_estado = 100
+minimo_movimentacoes_ranking_municipio = 30
+minimo_movimentacoes_ranking_territorio = 50
+# Base mínima de admissões nos 12 meses anteriores para calcular taxa de variação.
+base_minima_taxa = 30
+municipios_concentracao = 5
+
+[mapa]
+# Base mínima de admissões em 12 meses anteriores para exibir a taxa no mapa.
+# Abaixo dela, o valor é classificado como "suprimido".
+base_minima_taxa_mapa = 30
+
+[territorios]
+arquivo = "config/territorios_desenvolvimento.csv"
+metadados = "config/territorios_desenvolvimento.toml"

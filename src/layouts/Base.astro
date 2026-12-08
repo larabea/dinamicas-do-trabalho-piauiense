@@ -1,0 +1,59 @@
+---
+import '../styles/global.css';
+import { manifesto } from '../lib/build-dados';
+
+interface Props { titulo: string; descricao?: string; atual?: string; semMenu?: boolean }
+const { titulo, descricao = 'Monitor mensal das admissões, dos desligamentos e do saldo do emprego formal no Piauí, por território, setor e ocupação.', atual = '', semMenu = false } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const m = manifesto();
+const sintetico = m.ambiente === 'teste-sintetico';
+const links = [
+  { href: `${base}`, rotulo: 'Painel', id: 'painel' },
+  { href: `${base}?aba=ocupacoes`, rotulo: 'Ocupações em expansão', id: 'ocupacoes' },
+  { href: `${base}metodologia/`, rotulo: 'Metodologia', id: 'metodologia' },
+  { href: `${base}dados-e-fontes/`, rotulo: 'Dados e fontes', id: 'fontes' },
+];
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo} · Dinâmicas do Trabalho Piauiense</title>
+    <meta name="description" content={descricao} />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <meta name="theme-color" content="#0f4c5c" />
+  </head>
+  <body data-base={base}>
+    {!semMenu && <a class="pular" href="#conteudo">Pular para o conteúdo</a>}
+    {sintetico && (
+      <div class="faixa-teste" role="note"><div class="conteiner"><strong>Ambiente de teste com dados sintéticos.</strong> Os números desta versão são fictícios e servem apenas para verificar o funcionamento do site.</div></div>
+    )}
+    {!semMenu && (
+      <header class="topo">
+        <div class="conteiner">
+          <a class="marca" href={base} aria-label="Dinâmicas do Trabalho Piauiense — início">
+            <span class="marca-simbolo" aria-hidden="true">DTP</span>
+            <span class="marca-nome"><span>Dinâmicas do Trabalho</span><span>Piauiense</span></span>
+          </a>
+          <nav class="nav" aria-label="Principal">
+            <ul>
+              {links.map((l) => <li><a href={l.href} aria-current={atual === l.id ? 'page' : undefined} data-nav={l.id}>{l.rotulo}</a></li>)}
+            </ul>
+          </nav>
+        </div>
+      </header>
+    )}
+    <main id="conteudo" tabindex="-1">
+      <div class="conteiner"><slot /></div>
+    </main>
+    {!semMenu && (
+      <footer class="rodape">
+        <div class="conteiner">
+          <p><strong>Dinâmicas do Trabalho Piauiense</strong> é um projeto independente de Lara Beatriz de Carvalho Silva. Não é publicação oficial do Ministério do Trabalho e Emprego, do IBGE ou do Governo do Estado do Piauí.</p>
+          <p>Fontes: Novo Caged (PDET/MTE) e IBGE. Código sob licença MIT; consulte <a href={`${base}dados-e-fontes/`}>Dados e fontes</a> para licenças e atribuições.</p>
+        </div>
+      </footer>
+    )}
+  </body>
+</html>

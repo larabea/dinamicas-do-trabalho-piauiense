@@ -1,0 +1,10 @@
+[project]
+name = "dinamicas-do-trabalho-piauiense"
+version = "1.0.0"
+description = "Pipeline de dados do monitor Dinâmicas do Trabalho Piauiense"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+pythonpath = [".", "tests"]
+testpaths = ["tests"]

@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import { manifesto } from '../lib/build-dados';
+const m = manifesto();
+const p: Record<string, number> = (m as any).parametros ?? {};
+const v = (k: string, padrao: string) => (p[k] !== undefined ? String(p[k]) : padrao);
+const terr = m.modulos?.territorios ?? {};
+---
+<Base titulo="Metodologia" atual="metodologia">
+  <article class="prosa">
+    <h1>Metodologia</h1>
+    <p class="lead nota">Como os dados do Novo Caged são coletados, ajustados, agregados e apresentados neste monitor.</p>
+
+    <h2>Unidade de medida: movimentações</h2>
+    <p>Todos os números do painel contam <strong>movimentações</strong> de emprego formal celetista registradas no Novo Caged: cada admissão e cada desligamento é um registro. Uma mesma pessoa pode aparecer mais de uma vez no período (por exemplo, admitida e desligada no mesmo mês, ou admitida em dois empregos) e cada ocorrência é contada.</p>
+    <ul>
+      <li><strong>Admissões</strong>: movimentações com <code>saldomovimentação = +1</code>.</li>
+      <li><strong>Desligamentos</strong>: movimentações com <code>saldomovimentação = −1</code>.</li>
+      <li><strong>Saldo</strong>: admissões menos desligamentos. O saldo é uma variação líquida de vínculos no período; <strong>não é estoque</strong> de empregos e <strong>não é taxa de desemprego</strong>. O Novo Caged não mede desemprego nem trabalho informal.</li>
+      <li><strong>Saldo acumulado em 12 meses</strong>: soma do saldo das 12 competências até a selecionada (soma móvel).</li>
+    </ul>
+
+    <h2>Competência da movimentação e competência de divulgação</h2>
+    <p>Cada arquivo oficial pertence a uma <em>competência de divulgação</em> (o mês do arquivo publicado no FTP do PDET). Cada registro traz a <em>competência da movimentação</em> (<code>competênciamov</code>), o mês em que a admissão ou o desligamento ocorreu. O painel organiza todos os números pela competência da movimentação e guarda a competência de divulgação no armazém de dados para permitir rastrear revisões.</p>
+    <p>A cada competência de divulgação o MTE publica três arquivos nacionais:</p>
+    <ul>
+      <li><code>CAGEDMOV</code>: movimentações declaradas no prazo, referentes à própria competência;</li>
+      <li><code>CAGEDFOR</code>: movimentações declaradas fora do prazo, referentes a competências anteriores;</li>
+      <li><code>CAGEDEXC</code>: movimentações excluídas pelo declarante, referentes a competências anteriores.</li>
+    </ul>
+
+    <h2>Série com ajustes e série sem ajustes</h2>
+    <p>O painel usa a <strong>série com ajustes</strong>: para a competência da movimentação <em>M</em>, soma os registros do <code>CAGEDMOV</code> de <em>M</em> e dos <code>CAGEDFOR</code> de todas as competências de divulgação processadas que se referem a <em>M</em>, e subtrai os registros dos <code>CAGEDEXC</code> que se referem a <em>M</em>. Por isso os números de uma competência podem mudar nas publicações seguintes, à medida que chegam declarações fora do prazo e exclusões. O campo “Ajustes declarados até” informa a competência de divulgação mais recente considerada.</p>
+    <p>A <strong>série sem ajustes</strong> (somente o <code>CAGEDMOV</code> da própria competência) é publicada no arquivo <code>caged/serie-estado.json</code> para comparação com o número divulgado no mês, sem ajustes posteriores.</p>
+    <p>Quando o MTE republica um arquivo, a nova versão é detectada pela mudança de tamanho ou data na fonte e reprocessada. Cada arquivo oficial gera exatamente um arquivo agregado no armazém; reprocessar substitui o anterior, sem duplicar registros.</p>
+
+    <h2>Território</h2>
+    <p>A chave canônica é o código IBGE de sete dígitos. O Novo Caged identifica o município com seis dígitos (sem o dígito verificador); a conversão usa a tabela explícita <code>data/ref/conversao_codigos.csv</code>, construída a partir da lista oficial de municípios do IBGE. Registros do Piauí com código municipal fora da lista entram no total estadual e são contados à parte como “município não identificado”.</p>
+    <p><strong>Territórios de Desenvolvimento:</strong> {terr.status === 'disponivel' ? 'habilitados com a composição municipal registrada em config/territorios_desenvolvimento.csv.' : `filtro desabilitado. ${terr.justificativa ?? ''}`}</p>
+
+    <h2>Atividades e ocupações</h2>
+    <p>Atividade econômica segue a CNAE 2.0 (seção e divisão, derivada dos dois primeiros dígitos da subclasse) e ocupação segue a CBO 2002, como informadas nos microdados. As descrições vêm das tabelas do leiaute oficial do Novo Caged e da API CNAE do IBGE, versionadas em <code>data/ref/</code>.</p>
+    <p>A <strong>decomposição da variação do saldo por atividade</strong> mostra, para cada seção (ou divisão, quando um tema está selecionado), a diferença entre o saldo do período selecionado e o do mesmo período do ano anterior. A soma das barras é a variação total do saldo do recorte.</p>
+
+    <h2>Ocupações em expansão</h2>
+    <ul>
+      <li>Calculado para a competência mais recente publicada, com janela de 24 competências: últimos 12 meses contra os 12 meses anteriores.</li>
+      <li><strong>Variação absoluta</strong>: admissões dos últimos 12 meses menos admissões dos 12 meses anteriores. É o critério de ordenação.</li>
+      <li><strong>Taxa de variação</strong>: (admissões dos últimos 12 meses ÷ admissões dos 12 meses anteriores − 1) × 100. Só é calculada quando a base (12 meses anteriores) tem ao menos <strong>{v('base_minima_taxa', '30')}</strong> admissões; abaixo disso aparece como “suprimido”.</li>
+      <li><strong>Meses com crescimento</strong>: em quantos dos últimos 12 meses as admissões superaram as do mesmo mês do ano anterior.</li>
+      <li><strong>Limite mínimo para o ranking</strong>: soma de admissões e desligamentos em 12 meses de ao menos {v('minimo_movimentacoes_ranking_estado', '100')} no estado, {v('minimo_movimentacoes_ranking_territorio', '50')} em um Território de Desenvolvimento e {v('minimo_movimentacoes_ranking_municipio', '30')} em um município.</li>
+      <li><strong>Concentração municipal</strong> (estado e territórios): os {v('municipios_concentracao', '5')} municípios com mais admissões da ocupação nos últimos 12 meses e sua participação.</li>
+      <li>A janela inicial é de {v('janela_inicial_competencias', '24')} competências. O histórico é ampliado de forma incremental, aumentando <code>janela_inicial_competencias</code> em <code>config/fontes.toml</code>.</li>
+    </ul>
+
+    <h2>Zero, indisponível e suprimido</h2>
+    <ul>
+      <li><strong>Zero</strong> (cor bege-acinzentada): o município não registrou movimentação no recorte. Como o Novo Caged cobre todos os estabelecimentos obrigados, a ausência de registro equivale a zero.</li>
+      <li><strong>Indisponível</strong> (hachura): a competência não foi publicada, não foi coletada ou o histórico não cobre a janela pedida.</li>
+      <li><strong>Suprimido</strong> (cinza médio): o valor não é exibido porque a base é insuficiente (taxa de variação com menos de {v('base_minima_taxa_mapa', '30')} admissões nos 12 meses anteriores).</li>
+    </ul>
+    <p>Em mapas de saldo e de taxa a escala é divergente (terracota para valores negativos, azul mineral para positivos), com classes simétricas em torno de zero. Quando dois mapas são exibidos lado a lado, ambos usam a mesma escala.</p>
+
+    <h2>Reconciliação com a publicação oficial</h2>
+    <p>Os totais estaduais de admissões, desligamentos e saldo são comparados com os valores registrados em <code>config/reconciliacao_oficial.csv</code>, que deve ser preenchido com os números da tabela oficial do MTE da mesma competência e da mesma versão (sem ajustes, como divulgado no mês; ou com ajustes até uma competência de divulgação). As diferenças aparecem no manifesto e na página Dados e fontes. Diferenças podem decorrer de versões distintas dos arquivos, da data de corte dos ajustes ou de revisões do MTE.</p>
+
+    <h2>Limitações</h2>
+    <ul>
+      <li>O Novo Caged cobre o emprego formal regido pela CLT; servidores estatutários e trabalho informal não estão incluídos.</li>
+      <li>Os números das competências recentes ainda podem ser revisados por declarações fora do prazo e exclusões.</li>
+      <li>O município é o do estabelecimento empregador, não o de residência do trabalhador.</li>
+      <li>Variações em municípios pequenos podem refletir poucas empresas; consulte os volumes absolutos e as limitações de base.</li>
+      <li>Saldo positivo não significa redução do desemprego, e saldo negativo não significa aumento do desemprego.</li>
+    </ul>
+  </article>
+</Base>

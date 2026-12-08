@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { manifesto, rotuloComp, dataHora } from '../lib/build-dados';
+const m = manifesto();
+const caged = m.modulos?.caged ?? { status: 'indisponivel' };
+---
+<Base titulo="Ficha territorial" semMenu>
+  <div class="ficha" id="ficha" data-disponivel={caged.status === 'disponivel' ? '1' : '0'}>
+    <div class="nao-imprimir" style="display:flex;gap:.5rem;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap">
+      <a class="botao" id="voltar" href={import.meta.env.BASE_URL}>← Voltar ao painel</a>
+      <button type="button" class="botao primario" id="imprimir">Imprimir / salvar em PDF</button>
+    </div>
+    <header style="border-bottom:3px solid var(--petroleo);padding-bottom:.5rem;margin-bottom:1rem">
+      <p class="nota" style="margin:0;text-transform:uppercase;letter-spacing:.1em">Dinâmicas do Trabalho Piauiense · Ficha territorial</p>
+      <h1 id="ficha-titulo">Ficha territorial</h1>
+      <p class="nota" id="ficha-sub"></p>
+      <p class="nota">Data de referência: {caged.status === 'disponivel' ? rotuloComp(caged.competencia_mais_recente) : 'indisponível'} · ajustes declarados até {caged.status === 'disponivel' ? rotuloComp(caged.ajustes_declarados_ate) : '—'} · última coleta: {dataHora(m.ultima_coleta_bem_sucedida)}</p>
+    </header>
+    <div id="ficha-corpo"><p class="nota">Carregando…</p></div>
+    <footer class="nota" style="border-top:1px solid var(--linha);margin-top:1.5rem;padding-top:.5rem">
+      <p>Fonte: Novo Caged/MTE (microdados PDET) e IBGE. Elaboração: Dinâmicas do Trabalho Piauiense, projeto independente de Lara Beatriz de Carvalho Silva. Números em movimentações (admissões e desligamentos), com ajustes. Saldo não é estoque de empregos nem taxa de desemprego.</p>
+      <p id="ficha-link"></p>
+    </footer>
+  </div>
+</Base>
+<script>
+  import '../scripts/ficha';
+</script>

@@ -1,0 +1,50 @@
+{
+  "ambiente": "producao",
+  "autoria": "Projeto independente de Lara Beatriz de Carvalho Silva",
+  "gerado_em": "2026-12-08T20:46:51+00:00",
+  "modulos": {
+    "caged": {
+      "motivo": "Os microdados do Novo Caged ainda não foram coletados. O FTP do PDET não é acessível a partir do ambiente em que o projeto foi construído; a coleta ocorre no GitHub Actions (workflow “Atualizar dados”).",
+      "status": "indisponivel"
+    },
+    "codigos": {
+      "status": "indisponivel"
+    },
+    "geografia": {
+      "motivo": "A lista de municípios e a malha do IBGE ainda não foram coletadas. Execute o workflow “Atualizar dados”.",
+      "status": "indisponivel"
+    },
+    "territorios": {
+      "justificativa": "A composição municipal dos Territórios de Desenvolvimento não pôde ser verificada na fonte oficial do Estado do Piauí. O recorte municipal permanece disponível.",
+      "referencia_legal": "LC 87/2007 e Lei 6.967/2017 (Piauí)",
+      "status": "desabilitado"
+    }
+  },
+  "parametros": {
+    "base_minima_taxa": 30,
+    "base_minima_taxa_mapa": 30,
+    "janela_inicial_competencias": 24,
+    "minimo_movimentacoes_ranking_estado": 100,
+    "minimo_movimentacoes_ranking_municipio": 30,
+    "minimo_movimentacoes_ranking_territorio": 50,
+    "municipios_concentracao": 5
+  },
+  "projeto": "Dinâmicas do Trabalho Piauiense",
+  "reconciliacao": [],
+  "ultima_coleta_bem_sucedida": null,
+  "validacao": {
+    "resultado": "aprovado",
+    "verificacoes": [
+      {
+        "detalhe": "lista de municípios ainda não coletada",
+        "resultado": "aviso",
+        "verificacao": "municipios.cobertura"
+      },
+      {
+        "detalhe": "sem dados do Novo Caged publicados",
+        "resultado": "aviso",
+        "verificacao": "caged.disponibilidade"
+      }
+    ]
+  }
+}

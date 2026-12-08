@@ -1,0 +1,113 @@
+# Procura novas competências do Novo Caged (FTP do PDET/MTE) e atualiza a
+# geografia do IBGE. Só publica se o lote, os testes e o build passarem; em
+# qualquer falha a última versão pública válida é preservada.
+name: Atualizar dados
+
+on:
+  schedule:
+    # Diariamente às 13:17 UTC (10:17 em Brasília). Sem novidades, a execução termina sem alterar nada.
+    - cron: "17 13 * * *"
+  workflow_dispatch:
+    inputs:
+      max_competencias:
+        description: "Máximo de competências a processar nesta execução (0 = valor de config/fontes.toml)"
+        required: false
+        default: "0"
+      forcar:
+        description: "Reprocessar mesmo sem mudança na fonte"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: atualizar-dados
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    outputs:
+      status: ${{ steps.coleta.outputs.status }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version-file: .python-version
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Instalar dependências
+        run: |
+          npm ci
+          pip install -r requirements-dev.txt
+          sudo apt-get install -y p7zip-full >/dev/null
+      - name: Cache de downloads do IBGE
+        uses: actions/cache@v4
+        with:
+          path: .cache/ibge
+          key: ibge-${{ github.run_id }}
+          restore-keys: ibge-
+      - name: Coletar, validar e preparar o lote (staging)
+        id: coleta
+        env:
+          MAX: ${{ inputs.max_competencias || '0' }}
+          FORCAR: ${{ inputs.forcar && '--forcar' || '' }}
+        run: python -m pipeline.run atualizar --max "$MAX" $FORCAR
+      - name: Resumo
+        if: always()
+        run: |
+          echo "### Resultado da atualização" >> "$GITHUB_STEP_SUMMARY"
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          cat build/resultado.json >> "$GITHUB_STEP_SUMMARY" || echo "sem resultado" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - name: Promover lote validado
+        if: steps.coleta.outputs.status == 'atualizado'
+        run: python -m pipeline.run promover
+      - name: Testes e validação final
+        if: steps.coleta.outputs.status == 'atualizado'
+        run: |
+          python -m playwright install --with-deps chromium
+          python -m pytest -q
+          python -m pipeline.run validar
+      - id: pages
+        if: steps.coleta.outputs.status == 'atualizado'
+        uses: actions/configure-pages@v5
+      - name: Compilar site
+        if: steps.coleta.outputs.status == 'atualizado'
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: npm run build
+      - name: Versionar dados (somente após lote e build aprovados)
+        if: steps.coleta.outputs.status == 'atualizado'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data public/data
+          if git diff --cached --quiet; then echo "Nada a versionar"; exit 0; fi
+          git commit -m "dados: atualização automática do Novo Caged ($(date -u +%Y-%m-%d))"
+          git push
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.coleta.outputs.status == 'atualizado'
+        with:
+          path: dist
+
+  deploy:
+    needs: atualizar
+    if: needs.atualizar.outputs.status == 'atualizado'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,4 @@
+# Dependências do pipeline (versões fixas para reprodutibilidade)
+duckdb==2.0.1
+openpyxl==3.1.5
+py7zr==1.1.4

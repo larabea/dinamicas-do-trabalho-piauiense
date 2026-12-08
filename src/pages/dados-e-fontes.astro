@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+import { manifesto, rotuloComp, dataHora } from '../lib/build-dados';
+const m = manifesto();
+const base = import.meta.env.BASE_URL;
+const caged = m.modulos?.caged ?? { status: 'indisponivel' };
+const geo = m.modulos?.geografia ?? { status: 'indisponivel' };
+const terr = m.modulos?.territorios ?? { status: 'desabilitado' };
+const cod = m.modulos?.codigos ?? {};
+const verif = m.validacao?.verificacoes ?? [];
+const rec = m.reconciliacao ?? [];
+const arquivos: any[] = caged.arquivos ?? [];
+const URL_PDET = 'https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/estatisticas-trabalho/microdados-rais-e-caged';
+const URL_DIVULG = 'https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/estatisticas-trabalho/novo-caged';
+---
+<Base titulo="Dados e fontes" atual="fontes">
+  <article class="prosa" style="max-width:64rem">
+    <h1>Dados e fontes</h1>
+
+    <h2>Situação desta versão</h2>
+    <table>
+      <tbody>
+        <tr><th scope="row">Ambiente</th><td>{m.ambiente === 'teste-sintetico' ? 'Teste com dados sintéticos (não publicar)' : 'Produção'}</td></tr>
+        <tr><th scope="row">Data de referência (competência mais recente)</th><td>{caged.status === 'disponivel' ? rotuloComp(caged.competencia_mais_recente) : 'indisponível'}</td></tr>
+        <tr><th scope="row">Histórico publicado</th><td>{caged.status === 'disponivel' ? `${rotuloComp(caged.competencia_inicial)} a ${rotuloComp(caged.competencia_mais_recente)} (${caged.competencias} competências)` : '—'}</td></tr>
+        <tr><th scope="row">Ajustes declarados até</th><td>{caged.status === 'disponivel' ? rotuloComp(caged.ajustes_declarados_ate) : '—'}</td></tr>
+        <tr><th scope="row">Última coleta bem-sucedida</th><td>{dataHora(m.ultima_coleta_bem_sucedida)}</td></tr>
+        <tr><th scope="row">Arquivos publicados gerados em</th><td>{dataHora(m.gerado_em)}</td></tr>
+        <tr><th scope="row">Validação do lote</th><td>{m.validacao?.resultado ?? '—'}</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Módulos</h2>
+    <table>
+      <thead><tr><th>Módulo</th><th>Situação</th><th>Detalhe</th></tr></thead>
+      <tbody>
+        <tr><td>Novo Caged (movimentações)</td><td><span class={`estado ${caged.status === 'disponivel' ? '' : 'indisponivel'}`}>{caged.status}</span></td><td>{caged.motivo ?? `${arquivos.length} arquivos oficiais processados`}</td></tr>
+        <tr><td>Municípios e malha IBGE</td><td><span class={`estado ${geo.status === 'disponivel' ? '' : 'indisponivel'}`}>{geo.status}</span></td><td>{geo.motivo ?? `${geo.feicoes} feições · malha ${geo.periodo_malha} · ${geo.simplificacao}`}</td></tr>
+        <tr><td>Territórios de Desenvolvimento</td><td><span class="estado indisponivel">{terr.status}</span></td><td>{terr.justificativa || terr.referencia_legal}</td></tr>
+        <tr><td>Tabelas CNAE/CBO</td><td><span class="estado">{Object.keys(cod).filter((k) => k !== 'status').length ? 'disponível' : 'indisponível'}</span></td><td>{Object.entries(cod).filter(([k]) => k !== 'status').map(([k, v]: any) => `${k}: ${v.registros} registros (${v.fonte})`).join(' · ') || 'coletadas junto com o Novo Caged'}</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Fontes oficiais e método de coleta</h2>
+    <table>
+      <thead><tr><th>Fonte</th><th>Método</th><th>Endereço</th><th>Autenticação</th></tr></thead>
+      <tbody>
+        <tr><td>Novo Caged — microdados (PDET/MTE)</td><td>Download automatizado por FTP anônimo, modo passivo, dos arquivos oficiais <code>CAGEDMOV</code>, <code>CAGEDFOR</code> e <code>CAGEDEXC</code> (.7z, texto “;” em UTF-8)</td><td><code>ftp://ftp.mtps.gov.br/pdet/microdados/NOVO CAGED/AAAA/AAAAMM/</code> · <a href={URL_PDET}>página oficial dos microdados</a> · <a href={URL_DIVULG}>divulgação mensal</a></td><td>Não exige</td></tr>
+        <tr><td>Leiaute do Novo Caged (tabelas de seção CNAE, subclasse e CBO)</td><td>Download da planilha de leiaute publicada na pasta do Novo Caged no FTP</td><td><code>ftp://ftp.mtps.gov.br/pdet/microdados/NOVO CAGED/</code></td><td>Não exige</td></tr>
+        <tr><td>IBGE — API de Localidades v1</td><td>API REST (JSON)</td><td><a href="https://servicodados.ibge.gov.br/api/docs/localidades">servicodados.ibge.gov.br/api/docs/localidades</a></td><td>Não exige</td></tr>
+        <tr><td>IBGE — API de Malhas v3</td><td>API REST (GeoJSON), simplificada com mapshaper</td><td><a href="https://servicodados.ibge.gov.br/api/docs/malhas?versao=3">servicodados.ibge.gov.br/api/docs/malhas?versao=3</a></td><td>Não exige</td></tr>
+        <tr><td>IBGE — API CNAE v2 (divisões)</td><td>API REST (JSON)</td><td><a href="https://servicodados.ibge.gov.br/api/docs/cnae?versao=2">servicodados.ibge.gov.br/api/docs/cnae?versao=2</a></td><td>Não exige</td></tr>
+      </tbody>
+    </table>
+    <p>Detalhes de endpoints, parâmetros, períodos, unidades, campos e paginação estão em <code>docs/fontes.md</code> e <code>config/fontes.toml</code> no repositório.</p>
+
+    <h2>Validação do lote publicado</h2>
+    {verif.length ? (
+      <table><thead><tr><th>Verificação</th><th>Resultado</th><th>Detalhe</th></tr></thead>
+        <tbody>{verif.map((x) => <tr><td><code>{x.verificacao}</code></td><td>{x.resultado}</td><td>{x.detalhe}</td></tr>)}</tbody></table>
+    ) : <p>Nenhuma validação registrada.</p>}
+
+    <h2>Reconciliação com a publicação oficial</h2>
+    {rec.length ? (
+      <table><thead><tr><th>Competência</th><th>Série</th><th>Versão oficial</th><th>Diferença (admissões / desligamentos / saldo)</th></tr></thead>
+        <tbody>{rec.map((r: any) => <tr><td>{rotuloComp(r.competencia)}</td><td>{r.serie}</td><td>{r.versao_publicacao}</td><td>{r.diferencas.admissoes} / {r.diferencas.desligamentos} / {r.diferencas.saldo}</td></tr>)}</tbody></table>
+    ) : <p>Nenhum valor oficial registrado ainda em <code>config/reconciliacao_oficial.csv</code>. Os totais estaduais não foram reconciliados nesta versão.</p>}
+
+    {arquivos.length > 0 && (<>
+      <h2>Arquivos oficiais processados</h2>
+      <div class="tabela-rolagem"><table><thead><tr><th>Arquivo</th><th>Competência de divulgação</th><th class="num">Registros do PI</th><th>Coletado em</th><th>SHA-256</th></tr></thead>
+        <tbody>{arquivos.map((a) => <tr><td>{a.arquivo}</td><td>{rotuloComp(a.competencia_divulgacao)}</td><td class="num">{a.registros_uf?.toLocaleString('pt-BR')}</td><td>{dataHora(a.coletado_em)}</td><td><code>{String(a.sha256).slice(0, 12)}…</code></td></tr>)}</tbody></table></div>
+    </>)}
+
+    <h2>Arquivos publicados (dados agregados)</h2>
+    <ul>
+      <li><a href={`${base}data/meta/manifest.json`}>meta/manifest.json</a> — manifesto: fontes, competências, datas de coleta, contagens e validação.</li>
+      <li><a href={`${base}data/caged/serie-estado.json`}>caged/serie-estado.json</a> — série estadual com e sem ajustes.</li>
+      <li><a href={`${base}data/caged/serie-municipios.json`}>caged/serie-municipios.json</a> — admissões e desligamentos por município e competência.</li>
+      <li><code>caged/periodo/AAAAMM.json</code> — por município e seção CNAE: mês, 12 meses e 12 meses anteriores.</li>
+      <li><code>caged/detalhe/&lt;escopo&gt;-setores.json</code> e <code>-ocupacoes.json</code> — por divisão CNAE e por CBO.</li>
+      <li><code>ocupacoes/&lt;escopo&gt;.json</code> — ocupações em expansão.</li>
+      <li><a href={`${base}data/ref/municipios.json`}>ref/municipios.json</a>, <code>ref/codigos.json</code>, <code>geo/municipios-pi.geojson</code>.</li>
+    </ul>
+    <p>O dicionário de dados completo está em <code>docs/dicionario-de-dados.md</code>. O painel também permite baixar o CSV de cada recorte.</p>
+
+    <h2>Como habilitar módulos indisponíveis</h2>
+    <ol>
+      <li><strong>Novo Caged e malha do IBGE:</strong> no GitHub, abra <em>Actions → Atualizar dados → Run workflow</em>. O FTP do PDET e as APIs do IBGE são acessados pelo executor do GitHub; nenhuma credencial é necessária. A primeira execução processa até seis competências; as seguintes completam a janela de 24.</li>
+      <li><strong>Territórios de Desenvolvimento:</strong> preencha <code>config/territorios_desenvolvimento.csv</code> com a composição oficial vigente e os metadados em <code>config/territorios_desenvolvimento.toml</code> (fonte, data, cobertura, <code>verificado = true</code>). A validação exige os 224 municípios, cada um em exatamente um território.</li>
+      <li><strong>Reconciliação:</strong> registre os totais oficiais do Piauí em <code>config/reconciliacao_oficial.csv</code>.</li>
+    </ol>
+
+    <h2>Licenças e atribuições</h2>
+    <ul>
+      <li>Código-fonte: licença MIT.</li>
+      <li>Novo Caged: microdados públicos e não identificados do Ministério do Trabalho e Emprego (PDET). Cite como “Fonte: Novo Caged/MTE. Elaboração: Dinâmicas do Trabalho Piauiense”.</li>
+      <li>Municípios, malha municipal e CNAE: Instituto Brasileiro de Geografia e Estatística (IBGE).</li>
+      <li>Bibliotecas: Astro (MIT), MapLibre GL JS (BSD-3-Clause), Apache ECharts (Apache-2.0), DuckDB (MIT), mapshaper (MPL-2.0).</li>
+    </ul>
+    <p>Projeto independente de Lara Beatriz de Carvalho Silva, sem vínculo institucional com o MTE, o IBGE, a Secretaria do Planejamento do Piauí ou organismos internacionais.</p>
+  </article>
+</Base>

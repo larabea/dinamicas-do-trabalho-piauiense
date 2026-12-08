@@ -1,0 +1,232 @@
+---
+import Base from '../layouts/Base.astro';
+import { manifesto, lerJson, rotuloComp, dataHora, fmtNum } from '../lib/build-dados';
+
+const m = manifesto();
+const caged = m.modulos?.caged ?? { status: 'indisponivel' };
+const geo = m.modulos?.geografia ?? { status: 'indisponivel' };
+const terr = m.modulos?.territorios ?? { status: 'desabilitado' };
+const destaques = lerJson<{ comp?: string; itens: any[] }>('meta/destaques.json', { itens: [] });
+const disponivel = caged.status === 'disponivel';
+---
+<Base titulo="Painel" atual="painel">
+  <section class="abertura" aria-labelledby="titulo-projeto">
+    <div>
+      <h1 id="titulo-projeto">Dinâmicas do Trabalho Piauiense</h1>
+      <p class="lead">Monitor mensal das admissões, dos desligamentos e do saldo do emprego formal por território, setor e ocupação.</p>
+    </div>
+    <dl class="ficha-tecnica">
+      <dt>Competência mais recente</dt>
+      <dd id="ft-competencia">{disponivel ? rotuloComp(caged.competencia_mais_recente) : 'indisponível'}</dd>
+      <dt>Ajustes declarados até</dt>
+      <dd>{disponivel ? rotuloComp(caged.ajustes_declarados_ate) : '—'}</dd>
+      <dt>Última coleta bem-sucedida</dt>
+      <dd>{dataHora(m.ultima_coleta_bem_sucedida)}</dd>
+    </dl>
+  </section>
+
+  {!disponivel && (
+    <div class="aviso indisponivel" role="status">
+      <p><strong>Dados do Novo Caged indisponíveis nesta versão.</strong> {caged.motivo}</p>
+      {geo.status !== 'disponivel' && <p>A malha municipal do IBGE também ainda não foi coletada; o mapa será exibido após a primeira atualização.</p>}
+      <p>Consulte <a href={`${import.meta.env.BASE_URL}dados-e-fontes/`}>Dados e fontes</a> para o passo a passo de habilitação.</p>
+    </div>
+  )}
+
+  <section class="secao" aria-labelledby="titulo-mudou">
+    <div class="secao-titulo">
+      <h2 id="titulo-mudou">O que mudou</h2>
+      <span class="nota">{destaques.comp ? `Publicação referente a ${rotuloComp(destaques.comp)} · movimentações com ajustes` : 'Aguardando a primeira publicação'}</span>
+    </div>
+    {destaques.itens.length ? (
+      <ul class="mudou">
+        {destaques.itens.map((d) => (
+          <li>
+            <div class="rotulo">{d.indicador} · {d.territorio}</div>
+            <div class="valor">{fmtNum(d.valor, true)}</div>
+            <p>{d.texto}</p>
+            <p>Período: {rotuloComp(d.periodo)} · Comparação: {d.comparacao.tipo} ({rotuloComp(d.comparacao.periodo)}: {fmtNum(d.comparacao.valor, true)}; diferença {fmtNum(d.comparacao.diferenca, true)})</p>
+          </li>
+        ))}
+      </ul>
+    ) : <p class="nota">Os destaques são calculados automaticamente a partir de cada nova publicação do Novo Caged e aparecerão aqui após a primeira coleta.</p>}
+  </section>
+
+  <section class="secao" id="painel" aria-labelledby="titulo-painel" data-disponivel={disponivel ? '1' : '0'} data-geo={geo.status === 'disponivel' ? '1' : '0'} data-territorios={terr.status === 'disponivel' ? '1' : '0'}>
+    <div class="secao-titulo">
+      <h2 id="titulo-painel">Painel</h2>
+      <span class="nota" id="painel-contexto" aria-live="polite"></span>
+    </div>
+
+    <div class="abas" role="tablist" aria-label="Visões do painel">
+      <button role="tab" id="aba-mov" aria-controls="painel-mov" aria-selected="true" data-aba="movimentacao">Movimentação</button>
+      <button role="tab" id="aba-ocup" aria-controls="painel-ocup" aria-selected="false" tabindex="-1" data-aba="ocupacoes">Ocupações em expansão</button>
+    </div>
+
+    <details class="filtros-movel" id="filtros-details" open>
+      <summary>Filtros <span id="filtros-resumo" class="nota"></span></summary>
+      <form class="filtros" id="filtros" aria-label="Filtros do painel" onsubmit="return false">
+        <div class="campo">
+          <label for="f-periodo">Período (competência)</label>
+          <select id="f-periodo" name="p"></select>
+        </div>
+        <div class="campo">
+          <span class="legenda-campo" id="rot-janela">Janela</span>
+          <div class="segmentado" role="group" aria-labelledby="rot-janela">
+            <button type="button" data-janela="mes" aria-pressed="true">Mês</button>
+            <button type="button" data-janela="12m" aria-pressed="false">12 meses</button>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="f-abrangencia">Abrangência territorial</label>
+          <select id="f-abrangencia" name="abr" aria-describedby="ajuda-td">
+            <option value="pi">Piauí (estado)</option>
+            <option value="td" disabled={terr.status !== 'disponivel'}>Território de Desenvolvimento{terr.status !== 'disponivel' ? ' (indisponível)' : ''}</option>
+            <option value="m">Município</option>
+          </select>
+        </div>
+        <div class="campo" id="campo-td" hidden>
+          <label for="f-td">Território</label>
+          <select id="f-td"></select>
+        </div>
+        <div class="campo">
+          <label for="f-municipio">Buscar município</label>
+          <input id="f-municipio" list="lista-municipios" autocomplete="off" placeholder="Digite o nome" aria-describedby="ajuda-mun" />
+          <datalist id="lista-municipios"></datalist>
+          <span class="ajuda sr-only" id="ajuda-mun">Escolha um nome da lista ou clique no mapa.</span>
+        </div>
+        <div class="campo">
+          <label for="f-tema">Tema (atividade CNAE)</label>
+          <select id="f-tema" name="tema"><option value="">Todas as atividades</option></select>
+        </div>
+        <div class="campo">
+          <label for="f-indicador">Indicador do mapa</label>
+          <select id="f-indicador" name="ind">
+            <option value="saldo">Saldo</option>
+            <option value="adm">Admissões</option>
+            <option value="desl">Desligamentos</option>
+            <option value="taxa">Variação das admissões em 12 meses (%)</option>
+          </select>
+        </div>
+        {terr.status !== 'disponivel' && <p class="nota-filtros" id="ajuda-td"><strong>Territórios de Desenvolvimento desabilitados:</strong> {terr.justificativa}</p>}
+        <div class="filtros-acoes">
+          <button type="button" class="botao" id="b-limpar">Limpar filtros</button>
+          <button type="button" class="botao" id="b-link">Copiar link</button>
+        </div>
+      </form>
+    </details>
+    <div>
+      <span class="nota" id="rot-comparacao">Comparação (até 3 municípios):</span>
+      <ul class="chips" id="chips-comparacao" aria-labelledby="rot-comparacao"></ul>
+    </div>
+    <p class="sr-only" aria-live="polite" id="anuncio"></p>
+
+    <!-- ABA 1: Movimentação -->
+    <div id="painel-mov" role="tabpanel" aria-labelledby="aba-mov">
+      <dl class="kpis" id="kpis" aria-live="polite"></dl>
+
+      <div class="mapa-resumo">
+        <div class="mapa-caixa">
+          <div class="ferramentas-tabela">
+            <span class="nota" id="mapa-instrucao">Clique em um município para selecioná-lo. Use a tabela abaixo como alternativa ao mapa.</span>
+            <label class="nota"><input type="checkbox" id="f-mapas-duplos" /> Comparar com o mesmo período do ano anterior (escala comum)</label>
+          </div>
+          <div class="mapas" id="mapas">
+            <figure>
+              <figcaption id="cap-mapa-1"></figcaption>
+              <div class="mapa" id="mapa-1" role="region" aria-label="Mapa dos municípios do Piauí"></div>
+            </figure>
+            <figure id="fig-mapa-2" hidden>
+              <figcaption id="cap-mapa-2"></figcaption>
+              <div class="mapa" id="mapa-2" role="region" aria-label="Mapa de comparação"></div>
+            </figure>
+          </div>
+          <ul class="legenda" id="legenda" aria-label="Legenda do mapa"></ul>
+        </div>
+        <aside class="resumo" id="resumo" aria-labelledby="resumo-titulo">
+          <h3 id="resumo-titulo">Piauí</h3>
+          <p class="nota" id="resumo-sub"></p>
+          <div class="acoes nao-imprimir">
+            <button type="button" class="botao" id="b-comparar" disabled>Adicionar à comparação</button>
+            <a class="botao primario" id="b-ficha" href="#">Ficha para impressão</a>
+          </div>
+          <h4 class="nota" id="contrib-titulo">Atividades que mais contribuíram para o saldo</h4>
+          <ul class="lista-contrib" id="lista-contrib"></ul>
+          <p class="nota" style="margin-top:.5rem"><button type="button" class="botao" id="b-ver-ocup">Abrir ocupações em expansão deste recorte</button></p>
+        </aside>
+      </div>
+
+      <div class="graficos" style="margin-top:1.25rem">
+        <div class="grafico-caixa">
+          <h3 id="g1-titulo">Admissões e desligamentos mensais</h3>
+          <p class="sub" id="g1-sub"></p>
+          <div class="grafico" id="g-fluxos" role="img" aria-labelledby="g1-titulo g1-sub"></div>
+        </div>
+        <div class="grafico-caixa">
+          <h3 id="g2-titulo">Saldo mensal</h3>
+          <p class="sub" id="g2-sub"></p>
+          <div class="grafico" id="g-saldo" role="img" aria-labelledby="g2-titulo g2-sub"></div>
+        </div>
+        <div class="grafico-caixa">
+          <h3 id="g3-titulo">Saldo acumulado em 12 meses</h3>
+          <p class="sub" id="g3-sub"></p>
+          <div class="grafico" id="g-acum" role="img" aria-labelledby="g3-titulo g3-sub"></div>
+        </div>
+        <div class="grafico-caixa">
+          <h3 id="g4-titulo">Decomposição da variação do saldo por atividade</h3>
+          <p class="sub" id="g4-sub"></p>
+          <div class="grafico" id="g-decomp" role="img" aria-labelledby="g4-titulo g4-sub"></div>
+        </div>
+      </div>
+
+      <div id="bloco-comparacao" hidden style="margin-top:1.25rem">
+        <h3 id="g5-titulo">Comparação entre municípios — saldo mensal</h3>
+        <p class="sub nota" id="g5-sub"></p>
+        <div class="grafico" id="g-comparacao" role="img" aria-labelledby="g5-titulo g5-sub"></div>
+        <div class="tabela-rolagem" style="max-height:none"><table id="t-comparacao"></table></div>
+      </div>
+
+      <div class="graficos" style="margin-top:1.25rem">
+        <div>
+          <div class="ferramentas-tabela"><h3>Atividades (divisões CNAE)</h3><button class="botao" type="button" data-csv="setores">Baixar CSV</button></div>
+          <div class="tabela-rolagem"><table id="t-setores"></table></div>
+        </div>
+        <div>
+          <div class="ferramentas-tabela"><h3>Ocupações (CBO 2002)</h3><button class="botao" type="button" data-csv="ocupacoes">Baixar CSV</button></div>
+          <div class="tabela-rolagem"><table id="t-ocupacoes"></table></div>
+        </div>
+      </div>
+
+      <div style="margin-top:1.25rem">
+        <div class="ferramentas-tabela">
+          <h3 id="t-mun-titulo">Tabela dos municípios (equivalente ao mapa)</h3>
+          <div class="filtros-acoes">
+            <label class="sr-only" for="f-filtro-tabela">Filtrar tabela por nome</label>
+            <input id="f-filtro-tabela" class="botao" placeholder="Filtrar por nome" />
+            <button class="botao" type="button" data-csv="municipios">Baixar CSV do recorte</button>
+          </div>
+        </div>
+        <div class="tabela-rolagem"><table id="t-municipios"></table></div>
+      </div>
+    </div>
+
+    <!-- ABA 2: Ocupações em expansão -->
+    <div id="painel-ocup" role="tabpanel" aria-labelledby="aba-ocup" hidden>
+      <div class="aviso" id="ocup-aviso"></div>
+      <div class="grafico-caixa">
+        <h3 id="g6-titulo">Ocupações com maior aumento de admissões</h3>
+        <p class="sub nota" id="g6-sub"></p>
+        <div class="grafico alto" id="g-expansao" role="img" aria-labelledby="g6-titulo g6-sub"></div>
+      </div>
+      <div class="ferramentas-tabela" style="margin-top:1rem">
+        <h3>Ranking de ocupações em expansão</h3>
+        <button class="botao" type="button" data-csv="expansao">Baixar CSV</button>
+      </div>
+      <div class="tabela-rolagem"><table id="t-expansao"></table></div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../scripts/painel';
+</script>
