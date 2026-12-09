@@ -22,7 +22,6 @@ do Governo do Estado do Piauí.
 
 ## Cobertura dos dados
 
-*Posição em 9 de dezembro de 2026.*
 
 | Componente | Fonte | Situação | Cobertura |
 |---|---|---|---|
