@@ -27,8 +27,6 @@ Posição em 9 de dezembro de 2026.
 | Municípios e malha territorial | IBGE — APIs de Localidades e de Malhas | Em produção | 224 municípios; malha municipal de 2022 |
 | Classificações de atividade e ocupação | CNAE 2.0 (IBGE) e CBO 2002 (MTE) | Em produção | Tabelas compatíveis com o leiaute do Novo Caged |
 | Controle de qualidade | Validação automatizada do projeto | Aprovado | Esquema, chaves, cobertura, unidades, duplicidades e totalizações |
-| Territórios de Desenvolvimento | Governo do Estado do Piauí (Lei nº 6.967/2017) | Não disponível | Composição municipal pendente de conferência na fonte oficial. As consultas por município permanecem disponíveis |
-| Reconciliação com a divulgação oficial | Tabelas mensais do MTE | Não realizada | Procedimento implementado; aguarda o registro dos totais oficiais para comparação |
 
 As datas de coleta, os arquivos processados e o resultado de cada verificação são publicados na página
 [Dados e fontes](https://larabea.github.io/dinamicas-do-trabalho-piauiense/dados-e-fontes/).
