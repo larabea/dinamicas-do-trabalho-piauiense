@@ -19,19 +19,22 @@ do IBGE ou do Governo do Estado do Piauí.
 
 ## Situação dos dados
 
-| Módulo | Situação |
-|---|---|
-| Novo Caged (PDET/MTE) | Coletado pelo GitHub Actions: 24 competências, de novembro de 2024 a outubro de 2026. Verificação diária automática de novas competências |
-| Municípios e malha do IBGE | Coletados: 224 municípios; malha municipal de 2022 (a API do IBGE recusou os períodos 2024 e 2023, e o pipeline usou a alternativa configurada) |
-| Validação do lote | Aprovada |
-| Territórios de Desenvolvimento | **Desabilitado com justificativa**: composição municipal não verificada na fonte oficial do Estado. Ver `config/territorios_desenvolvimento.toml` |
-| Reconciliação com a tabela oficial do MTE | Mecanismo pronto; depende de registrar os totais oficiais em `config/reconciliacao_oficial.csv` |
+Posição em 9 de dezembro de 2026.
 
-A situação de cada coleta (datas, arquivos processados, contagens e validação) fica na página
-**[Dados e fontes](https://larabea.github.io/dinamicas-do-trabalho-piauiense/dados-e-fontes/)**
-e em `public/data/meta/manifest.json`.
+| Componente | Fonte | Situação | Cobertura |
+|---|---|---|---|
+| Movimentações do emprego formal | Novo Caged — PDET/MTE | Em produção | Novembro de 2024 a outubro de 2026 (24 competências), com verificação diária de novas publicações |
+| Municípios e malha territorial | IBGE — APIs de Localidades e de Malhas | Em produção | 224 municípios; malha municipal de 2022 |
+| Classificações de atividade e ocupação | CNAE 2.0 (IBGE) e CBO 2002 (MTE) | Em produção | Tabelas compatíveis com o leiaute do Novo Caged |
+| Controle de qualidade | Validação automatizada do projeto | Aprovado | Esquema, chaves, cobertura, unidades, duplicidades e totalizações |
+| Territórios de Desenvolvimento | Governo do Estado do Piauí (Lei nº 6.967/2017) | Não disponível | Composição municipal pendente de conferência na fonte oficial. As consultas por município permanecem disponíveis |
+| Reconciliação com a divulgação oficial | Tabelas mensais do MTE | Não realizada | Procedimento implementado; aguarda o registro dos totais oficiais para comparação |
 
-Nenhum número foi inventado: os dados publicados vêm exclusivamente dos arquivos oficiais.
+As datas de coleta, os arquivos processados e o resultado de cada verificação são publicados na página
+[Dados e fontes](https://larabea.github.io/dinamicas-do-trabalho-piauiense/dados-e-fontes/).
+A metodologia está descrita em [`docs/metodologia.md`](docs/metodologia.md).
+
+Os dados publicados vêm exclusivamente dos arquivos oficiais.
 Os dados sintéticos existem apenas nos testes automatizados e nunca são publicados.
 
 ## Como o site se atualiza
